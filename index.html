@@ -4,12 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Tag Manager (GTM-KXD9J7DM): Google'ın verdiği kod, olduğu gibi. Blog ön-render sayfalarına ve 404.html'e de bu dosyadan geçer. -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXD9J7DM"></script>
+    <!-- Google Tag Manager (GTM-KXD9J7DM). Ön-render sayfalarına ve 404.html'e de bu dosyadan geçer.
+         Veri katmanı hemen kurulur; gtm.js (~180 KB) ise sayfa yüklendikten sonra, tarayıcı boşalınca eklenir.
+         Açılışta yazı tipleri ve sayfa koduyla bant genişliği için yarışıp mobilde LCP'yi geciktiriyordu.
+         Bu arada veri katmanına yazılan olaylar (ör. whatsapp_tiklama) kuyrukta bekler, GTM gelince işlenir.
+         Bedeli: sayfa yüklenmeden ayrılan ziyaretçi GA4'te sayılmaz. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      (function () {
+        var yukle = function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KXD9J7DM';
+          document.head.appendChild(s);
+        };
+        var bosta = function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(yukle, { timeout: 2000 });
+          else setTimeout(yukle, 1);
+        };
+        if (document.readyState === 'complete') bosta();
+        else window.addEventListener('load', bosta, { once: true });
+      })();
     </script>
 
     <!-- İkonlar scripts/favicon.sh ile logodan üretilir. Logo değişince ?v= sayısını artırın: tarayıcılar favicon'u adresine göre saklar. -->
