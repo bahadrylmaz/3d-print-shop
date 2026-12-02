@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getProduct, products, filters, fmt, waOrder, SITE } from '../data/products'
+import { getProduct, products, filters, fmt, waOrder } from '../data/products'
+import { urunSeo, urunKirintiJsonLd, URUN_JSONLD_ID } from '../data/sayfaSeo'
 import { waBaglanti } from '../data/iletisim'
 import usePageSeo from '../hooks/usePageSeo'
 import useJsonLd from '../hooks/useJsonLd'
@@ -22,20 +23,7 @@ import UrunKarti from '../components/magaza/UrunKarti'
 const cumleDuzeni = (s = '') => s.charAt(0) + s.slice(1).toLocaleLowerCase('tr')
 const kategoriFiltresi = (urun) => filters.find((f) => f.id === urun.category && f.kategori)
 
-const SEO_EK = "Manisa ve İzmir'de elden teslim, Türkiye geneline kargo."
-
-// METIN §6: başlık "{ad} | MicronForge Mağaza", ad 29 karakteri geçerse "{ad} | MicronForge"
-const seoBaslik = (u) => (u.name.length > 29 ? `${u.name} | MicronForge` : `${u.name} | MicronForge Mağaza`)
-
-// METIN §6: "{ad}: {desc} {Malzeme}, SLA reçine 3D baskı. Manisa ve İzmir'de ..."; 155'i geçerse desc kısaltılır
-function seoAciklama(u) {
-  const malzeme = `${cumleDuzeni(u.material)}, SLA reçine 3D baskı.`
-  const tam = `${u.name}: ${u.desc} ${malzeme} ${SEO_EK}`
-  if (tam.length <= 155) return tam
-  const yer = 155 - (tam.length - u.desc.length) - 1
-  const kisa = u.desc.slice(0, Math.max(0, yer)).replace(/[\s,.;:]+\S*$/, '')
-  return `${u.name}: ${kisa}… ${malzeme} ${SEO_EK}`
-}
+// Başlık ve açıklama (urunSeo) ile kırıntı JSON-LD'si src/data/sayfaSeo.js'te: ön-render de oradan okur.
 
 // Bilgi tablosu: veri yoksa sağ sütundaki varsayılan yazılır
 function ayrintilar(u) {
@@ -63,32 +51,21 @@ export default function ProductDetail() {
   const product = getProduct(slug)
 
   usePageSeo({
-    title: product ? seoBaslik(product) : 'Ürün bulunamadı | MicronForge',
-    description: product
-      ? seoAciklama(product)
-      : 'Bu ürün mağazada artık yok. Atölyede basılan diğer parçalara mağazadan bakabilirsiniz.',
+    ...(product
+      ? urunSeo(product)
+      : {
+          title: 'Ürün bulunamadı | MicronForge',
+          description: 'Bu ürün mağazada artık yok. Atölyede basılan diğer parçalara mağazadan bakabilirsiniz.',
+        }),
     path: product ? `/magaza/${product.id}` : '/magaza',
     // Paylaşım/arama önizlemesi ürünün kendi fotoğrafı (yoksa varsayılan og-image)
     ...(product?.photos?.[0] ? { image: product.photos[0] } : {}),
     noindex: !product,
   })
 
-  const kirintiLd = useMemo(
-    () =>
-      product
-        ? {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'MicronForge', item: `${SITE}/` },
-              { '@type': 'ListItem', position: 2, name: 'Mağaza', item: `${SITE}/magaza` },
-              { '@type': 'ListItem', position: 3, name: product.name, item: `${SITE}/magaza/${product.id}` },
-            ],
-          }
-        : null,
-    [product]
-  )
-  useJsonLd('product-breadcrumb-jsonld', kirintiLd)
+  // useJsonLd her render'da yeni nesne görmesin diye useMemo
+  const kirintiLd = useMemo(() => (product ? urunKirintiJsonLd(product) : null), [product])
+  useJsonLd(URUN_JSONLD_ID, kirintiLd)
 
   if (!product) return <Bulunamadi />
 

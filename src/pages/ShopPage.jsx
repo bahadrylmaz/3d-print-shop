@@ -1,15 +1,11 @@
 import usePageSeo from '../hooks/usePageSeo'
 import SayfaIskeleti from '../components/yerlesim/SayfaIskeleti'
 import Magaza from '../components/magaza/Magaza'
+import { MAGAZA_SEO } from '../data/sayfaSeo'
 
-// /magaza: başlık ve açıklama METIN §6. Kanonik adres filtreden bağımsız olarak /magaza.
+// /magaza: başlık ve açıklama src/data/sayfaSeo.js'te (ön-render de oradan okur). Kanonik adres filtreden bağımsız olarak /magaza.
 export default function ShopPage() {
-  usePageSeo({
-    title: 'Mağaza | Reçine Figür ve Dekor Parçaları · MicronForge',
-    description:
-      "Atölyede basılmış reçine dekor ve koleksiyon parçaları. Ölçü, malzeme ve üretim süresi her üründe yazılı. Sipariş WhatsApp'tan, Manisa ve İzmir'e elden.",
-    path: '/magaza',
-  })
+  usePageSeo({ ...MAGAZA_SEO, path: '/magaza' })
 
   return (
     <SayfaIskeleti>

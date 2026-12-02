@@ -1,10 +1,19 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import { olcumuBaslat } from './olcum.js'
 
-createRoot(document.getElementById('root')).render(
+olcumuBaslat()
+
+// Derlemede ön-render edilen sayfalarda (#root[data-prerendered]) sunucu HTML'i yerinde kalır ve React ona bağlanır:
+// sayfa kodu inene kadar içerik görünür kalır, boş ekran yanıp sönmez. 404.html ve geliştirme sunucusunda kök boştur.
+const kok = document.getElementById('root')
+const agac = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (kok.hasAttribute('data-prerendered')) hydrateRoot(kok, agac)
+else createRoot(kok).render(agac)

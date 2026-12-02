@@ -3,14 +3,22 @@ import UrunGorseli from '../temel/UrunGorseli'
 import { genisMi } from '../temel/gorsel'
 
 // UrunGalerisi: ürün detayında ana görsel + küçük görseller. Kutu dikey fotoğrafta 3:4, yatay fotoğrafta ("-genis-") 4:3.
-// Bütün fotoğraflar aynı kutuda üst üste durur; seçim değişince 160 ms çapraz geçiş (hareket azaltmada anında, tokens.css).
+// Fotoğraflar aynı kutuda üst üste durur; seçim değişince 160 ms çapraz geçiş (hareket azaltmada anında, tokens.css).
+// Açılışta yalnız ilk fotoğraf çizilir; diğerleri seçildikleri ilk anda eklenip sonra yerinde kalır. Hepsi baştan
+// çizildiğinde görünmeyen büyük fotoğraflar ana fotoğrafla bant genişliği için yarışıp mobilde LCP'yi geciktiriyordu.
 // Küçük görseller <button aria-pressed>: Tab ile her birine gelinir, Enter/Boşluk seçer, ok tuşları / Home / End
 // komşuya geçip seçer. 1280: 76 px kare sıra; 375: yatay kaydırılan şerit. Fotoğraf yoksa yer tutucu.
 // Props: urun (products.js kaydı). Ürün değişince state sıfırlansın diye çağıran taraf key={urun.id} verir.
 export default function UrunGalerisi({ urun }) {
   const fotolar = urun.photos ?? []
-  const [secili, setSecili] = useState(0)
+  const [secili, setSeciliHam] = useState(0)
+  const [acilanlar, setAcilanlar] = useState(() => new Set([0]))
   const dugmeler = useRef([])
+
+  const setSecili = (n) => {
+    setSeciliHam(n)
+    setAcilanlar((onceki) => (onceki.has(n) ? onceki : new Set(onceki).add(n)))
+  }
   const yatay = genisMi(fotolar[secili])
 
   const git = (i) => {
@@ -39,7 +47,8 @@ export default function UrunGalerisi({ urun }) {
         {fotolar.length === 0 ? (
           <UrunGorseli product={urun} oncelikli kose="yok" oran="serbest" className="absolute inset-0 h-full" />
         ) : (
-          fotolar.map((src, i) => (
+          fotolar.map((src, i) =>
+            acilanlar.has(i) ? (
             <div
               key={src}
               aria-hidden={i !== secili}
@@ -57,7 +66,8 @@ export default function UrunGalerisi({ urun }) {
                 className="h-full"
               />
             </div>
-          ))
+            ) : null,
+          )
         )}
       </div>
 

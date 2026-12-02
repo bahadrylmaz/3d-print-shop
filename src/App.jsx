@@ -18,9 +18,11 @@ function ScrollToTop() {
   return null
 }
 
-export default function App() {
+// Yönlendiriciden bağımsız uygulama ağacı. Tarayıcıda BrowserRouter, derlemede (scripts/ssr.js) MemoryRouter içinde
+// aynı ağaç çizilir: hydrateRoot sunucu HTML'ini ancak ağaçlar birebir aynıysa yeniden kullanır (useId dahil).
+export function Uygulama() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-screen bg-alci" />}>
         <Routes>
@@ -33,6 +35,14 @@ export default function App() {
         </Routes>
       </Suspense>
       <Analytics />
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Uygulama />
     </BrowserRouter>
   )
 }

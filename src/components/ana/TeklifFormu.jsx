@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import Bolum from '../temel/Bolum'
 import { Buton, MetinBaglanti } from '../temel/Buton'
-import { TELEFON_GORUNEN, TELEFON_HREF, WA_GENEL_MESAJ, waBaglanti } from '../../data/iletisim'
+import { TELEFON_HREF, WA_GENEL_MESAJ, waBaglanti } from '../../data/iletisim'
 
 // Ana sayfa 6. bölüm: teklif/sipariş formu. Açık panel içinde solda anlatım + fiyat notu, sağda beyaz form kartı. Çapa: #order (+ #pricing fiyat notu).
 // Davranış eski OrderForm ile aynı: form hiçbir yere veri göndermez; "Talebi hazırla" -> "Bir adım kaldı" ekranı ->
-// "WhatsApp'ta gönderin" bilgileri wa.me mesajına doldurur. Fotoğraflar yalnız önizlenir, WhatsApp'a aktarılmaz (uyarı görünür).
+// "WhatsApp'ta gönderin" bilgileri wa.me mesajına doldurur. Bu düğme gerçek bir bağlantıdır (window.open değil): açılır
+// pencere engeline takılmaz ve GA4 / src/olcum.js tıklamayı WhatsApp dönüşümü olarak görür (tiklama_konumu: teklif_formu). Fotoğraflar yalnız önizlenir, WhatsApp'a aktarılmaz (uyarı görünür).
 const KATEGORILER = [
   { id: 'dekor', etiket: 'Koleksiyon ve dekor' },
   { id: 'kisisel', etiket: 'Kişiye özel figür' },
@@ -28,7 +29,6 @@ const HATA = {
   iletisim: 'Telefon ya da e-posta gerekli. Fiyatı oraya yazacağız.',
   fazla: 'En fazla 5 fotoğraf ekleyebilirsiniz. Fazlasını WhatsApp\'ta gönderin.',
   turu: 'Bu alan yalnızca fotoğraf kabul ediyor. STL, OBJ ya da 3MF dosyanızı WhatsApp\'tan gönderin.',
-  acilmadi: `WhatsApp açılmadı. Tarayıcınız yeni pencereyi engellemiş olabilir. Numaramız: ${TELEFON_GORUNEN}`,
 }
 
 const ALAN =
@@ -71,7 +71,6 @@ export default function TeklifFormu() {
   const [submitted, setSubmitted] = useState(false)
   const [hatalar, setHatalar] = useState({})
   const [dosyaHatasi, setDosyaHatasi] = useState('')
-  const [waHatasi, setWaHatasi] = useState('')
   const fileRef = useRef(null)
   const isimRef = useRef(null)
   const iletisimRef = useRef(null)
@@ -127,12 +126,11 @@ export default function TeklifFormu() {
     setHatalar(yeni)
     if (yeni.isim) return isimRef.current?.focus()
     if (yeni.iletisim) return iletisimRef.current?.focus()
-    setWaHatasi('')
     setSubmitted(true)
   }
 
-  // METIN.md §5: WhatsApp'a giden hazır mesaj (ünlem ve emoji yok)
-  const sendToWhatsApp = () => {
+  // METIN.md §5: WhatsApp'a giden hazır mesaj (ünlem ve emoji yok). Her render'da güncel bilgilerle kurulur.
+  const whatsappMesaji = () => {
     const catLabel = KATEGORILER.find((c) => c.id === category)?.etiket
     const sizeLabel = BOYUTLAR.find((s) => s.id === size)?.etiket
     const text =
@@ -143,8 +141,7 @@ export default function TeklifFormu() {
       `Yaklaşık boy: ${sizeLabel}\n` +
       `Notlar: ${notes || '-'}\n\n` +
       `Fotoğrafları bu mesajın ardından gönderiyorum.`
-    const pencere = window.open(waBaglanti(text), '_blank')
-    setWaHatasi(pencere ? '' : HATA.acilmadi)
+    return waBaglanti(text)
   }
 
   const yeniTalep = () => {
@@ -156,7 +153,6 @@ export default function TeklifFormu() {
     setNotes('')
     setHatalar({})
     setDosyaHatasi('')
-    setWaHatasi('')
   }
 
   const dolu = images.length >= EN_COK
@@ -219,16 +215,13 @@ export default function TeklifFormu() {
               ekleyin. Çalışma saatlerinde yaklaşık 30 dakika içinde döneriz.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Buton onClick={sendToWhatsApp}>WhatsApp&apos;ta gönderin</Buton>
+              <Buton href={whatsappMesaji()} data-olcum-konum="teklif_formu">
+                WhatsApp&apos;ta gönderin
+              </Buton>
               <MetinBaglanti onClick={yeniTalep} className="cursor-pointer bg-transparent">
                 Yeni talep
               </MetinBaglanti>
             </div>
-            {waHatasi && (
-              <p role="alert" className="m-0 mt-4 text-small text-hata">
-                {waHatasi}
-              </p>
-            )}
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="grid gap-8">

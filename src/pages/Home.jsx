@@ -12,6 +12,7 @@ import Instagram from '../components/ana/Instagram'
 import Blogdan from '../components/ana/Blogdan'
 import { products, getProduct } from '../data/products'
 import { blogPosts } from '../data/blogPosts'
+import { ANA_SAYFA_SEO } from '../data/sayfaSeo'
 
 // Ana sayfa: Hero (gök + yelpaze) → Vitrin → Atölyede basılanlar → Süreç → Malzemeler → Teklif formu → Kurallar → SSS → Instagram → Rehber.
 // Eski çapalar korunur: #hero, #services, #process, #materials, #order, #pricing, #faq.
@@ -31,12 +32,7 @@ const vitrinUrunleri = sec([
 const sonYazilar = [...blogPosts].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 2)
 
 export default function Home() {
-  usePageSeo({
-    title: 'SLA Reçine 3D Baskı Manisa ve İzmir | MicronForge',
-    description:
-      "Manisa'da SLA reçine 3D baskı atölyesi: elde boyanmış koleksiyon figürü, kişiye özel figür, mimari maket, sanayi prototipi. Fotoğraf gönderin, fiyatı yazalım.",
-    path: '/',
-  })
+  usePageSeo({ ...ANA_SAYFA_SEO, path: '/' })
 
   return (
     <SayfaIskeleti>

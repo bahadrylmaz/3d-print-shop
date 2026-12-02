@@ -1,3 +1,10 @@
+// Derleme sonrası ön-render (npm run build): vite build'in ürettiği dist/index.html kabuğundan her gerçek sayfa için
+// statik HTML yazar: ana sayfa (dist/index.html), /magaza, 13 ürün, /blog ve yazılar. Her sayfanın <head>'i kendi başlık,
+// açıklama, kanonik, paylaşım görseli ve JSON-LD'sini taşır; <div id="root"> içinde sayfanın kendisi çizilidir
+// (scripts/ssr.js). Böylece JS çalıştırmayan botlar (AI tarayıcıları, WhatsApp/Instagram önizlemesi) sayfayı görür ve
+// içerik JS inmeden ekrana gelir. Ayrıca 404.html, sitemap.xml ve feed.xml yazılır.
+// Vercel yönlendirmesi (vercel.json): /magaza ve /blog adresleri bu dosyalara gider; listede olmayan her adres 404.html'i
+// HTTP 404 ile alır.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,7 +45,7 @@ const setCanonical = (html, url) => {
   return matcher.test(html) ? html.replace(matcher, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
 }
 
-const setPageMeta = ({ html, title, description, url, image, type = 'website', published, modified }) => {
+const setPageMeta = ({ html, title, description, url, image, imageWidth = 1440, imageHeight = 960, type = 'website', published, modified }) => {
   let result = setTitle(html, title)
   result = setCanonical(result, url)
   result = setMeta(result, 'name', 'description', description)
@@ -47,8 +54,8 @@ const setPageMeta = ({ html, title, description, url, image, type = 'website', p
   result = setMeta(result, 'property', 'og:url', url)
   result = setMeta(result, 'property', 'og:type', type)
   result = setMeta(result, 'property', 'og:image', image)
-  result = setMeta(result, 'property', 'og:image:width', '1440')
-  result = setMeta(result, 'property', 'og:image:height', '960')
+  result = setMeta(result, 'property', 'og:image:width', String(imageWidth))
+  result = setMeta(result, 'property', 'og:image:height', String(imageHeight))
   result = setMeta(result, 'name', 'twitter:title', title)
   result = setMeta(result, 'name', 'twitter:description', description)
   result = setMeta(result, 'name', 'twitter:image', image)
@@ -70,8 +77,7 @@ const anaSayfaSssCikar = (html) =>
 const wrapStaticRoot = (content) =>
   `<div id="root" data-prerendered="true">${content}</div>`
 
-// Statik gövde: tarayıcıdaki BlogPage/BlogPost bileşenleri Vite SSR ile HTML'e çevrilir (scripts/blog-ssr.js).
-// Böylece Navbar, Footer ve yazı tipografisi build çıktısında da yeni tasarımla aynı; sınıflar dist CSS'inde zaten var.
+// Statik gövde: tarayıcıdaki uygulama ağacı Vite SSR ile HTML'e çevrilir (scripts/ssr.js). Sınıflar dist CSS'inde zaten var.
 const vite = await createServer({
   root: projectRoot,
   configFile: resolve(projectRoot, 'vite.config.js'),
@@ -79,55 +85,111 @@ const vite = await createServer({
   appType: 'custom',
   server: { middlewareMode: true, hmr: false, ws: false },
 })
-// products.js de Vite üzerinden yüklenir: uzantısız iç import'ları (ör. '../data/iletisim') düz Node çözemez.
-let blogSayfaHtml
+// products.js ve sayfaSeo.js de Vite üzerinden yüklenir: uzantısız iç import'ları (ör. '../data/iletisim') düz Node çözemez.
+let sayfaHtml
 let products
+let seo
 try {
-  ;({ blogSayfaHtml } = await vite.ssrLoadModule('/scripts/blog-ssr.js'))
+  ;({ sayfaHtml } = await vite.ssrLoadModule('/scripts/ssr.js'))
   ;({ products } = await vite.ssrLoadModule('/src/data/products.js'))
+  seo = await vite.ssrLoadModule('/src/data/sayfaSeo.js')
 } catch (hata) {
   await vite.close()
   throw hata
 }
 
-const writePage = async (relativePath, html, content, jsonLd, jsonLdId) => {
+const jsonLdEtiketi = (id, veri) =>
+  `<script type="application/ld+json" id="${id}">${JSON.stringify(veri).replaceAll('<', '\\u003c')}</script>`
+
+// sssKalsin: ana sayfanın SSS'si (FAQPage) yalnız ana sayfada görünür; diğer sayfalardan çıkarılır.
+const writePage = async (relativePath, html, content, { jsonLd, jsonLdId, sssKalsin = false } = {}) => {
   const outputPath = resolve(distRoot, relativePath, 'index.html')
   await mkdir(dirname(outputPath), { recursive: true })
-  const withoutNoscript = anaSayfaSssCikar(html).replace(/\s*<noscript>[\s\S]*?<\/noscript>/i, '')
-  const withJsonLd = withoutNoscript.replace(
-    '</head>',
-    `    <script type="application/ld+json" id="${jsonLdId}">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>\n  </head>`,
-  )
-  await writeFile(outputPath, withJsonLd.replace('<div id="root"></div>', wrapStaticRoot(content)), 'utf8')
+  let sonuc = (sssKalsin ? html : anaSayfaSssCikar(html)).replace(/\s*<noscript>[\s\S]*?<\/noscript>/i, '')
+  if (jsonLd) sonuc = sonuc.replace('</head>', `    ${jsonLdEtiketi(jsonLdId, jsonLd)}\n  </head>`)
+  const govdeli = sonuc.replace('<div id="root"></div>', wrapStaticRoot(content))
+  if (govdeli === sonuc) throw new Error(`${relativePath || '/'}: kabukta boş <div id="root"></div> bulunamadı`)
+  await writeFile(outputPath, govdeli, 'utf8')
 }
 
 const blogUrl = `${SITE_URL}/blog`
-const listHtml = setPageMeta({
-  html: baseHtml,
-  ...BLOG_LISTE_SEO,
-  url: blogUrl,
-  image: `${SITE_URL}${blogPosts[0].image}`,
-})
-await writePage('blog', listHtml, blogSayfaHtml('/blog'), blogCollectionJsonLd, 'blog-collection-jsonld')
-
-for (const post of blogPosts) {
-  const url = `${blogUrl}/${post.slug}`
-  const html = setPageMeta({
-    html: baseHtml,
-    title: post.seoTitle,
-    description: post.description,
-    url,
-    image: `${SITE_URL}${post.image}`,
-    type: 'article',
-    published: post.published,
-    modified: post.updated,
-  })
-  await writePage(`blog/${post.slug}`, html, blogSayfaHtml(`/blog/${post.slug}`), blogPostJsonLd(post), 'blog-post-jsonld')
+let sayfaSayisi = 0
+const yaz = async (...args) => {
+  await writePage(...args)
+  sayfaSayisi += 1
 }
-await vite.close()
 
-// 404.html: Vercel, rewrite hedefi bulunamayan istekte (ör. olmayan /blog/:slug, /dosya.png) bunu HTTP 404 ile sunar.
-// Uygulama yüklenip NotFound/BlogPost "bulunamadı" görünümünü çizer; JS çalışmadan önce de noindex, kanoniksiz.
+try {
+  // Ana sayfa: kabuğun <head>'i zaten ana sayfanınki (başlık, kanonik, LocalBusiness + SSS JSON-LD)
+  await yaz('', baseHtml, await sayfaHtml('/'), { sssKalsin: true })
+
+  await yaz(
+    'magaza',
+    setPageMeta({
+      html: baseHtml,
+      ...seo.MAGAZA_SEO,
+      url: `${SITE_URL}/magaza`,
+      image: `${SITE_URL}/og-image.png`,
+      imageWidth: 1200,
+      imageHeight: 630,
+    }),
+    await sayfaHtml('/magaza'),
+    { jsonLd: seo.magazaJsonLd(), jsonLdId: seo.MAGAZA_JSONLD_ID },
+  )
+
+  for (const urun of products) {
+    const foto = urun.photos?.[0]
+    const yatay = foto?.includes('-genis-')
+    await yaz(
+      `magaza/${urun.id}`,
+      setPageMeta({
+        html: baseHtml,
+        ...seo.urunSeo(urun),
+        url: `${SITE_URL}/magaza/${urun.id}`,
+        image: foto ? `${SITE_URL}${foto}` : `${SITE_URL}/og-image.png`,
+        imageWidth: foto ? (yatay ? 1440 : 1080) : 1200,
+        imageHeight: foto ? (yatay ? 1080 : 1440) : 630,
+      }),
+      await sayfaHtml(`/magaza/${urun.id}`),
+      { jsonLd: seo.urunKirintiJsonLd(urun), jsonLdId: seo.URUN_JSONLD_ID },
+    )
+  }
+
+  const listHtml = setPageMeta({
+    html: baseHtml,
+    ...BLOG_LISTE_SEO,
+    url: blogUrl,
+    image: `${SITE_URL}${blogPosts[0].image}`,
+  })
+  await yaz('blog', listHtml, await sayfaHtml('/blog'), {
+    jsonLd: blogCollectionJsonLd,
+    jsonLdId: 'blog-collection-jsonld',
+  })
+
+  for (const post of blogPosts) {
+    const url = `${blogUrl}/${post.slug}`
+    const html = setPageMeta({
+      html: baseHtml,
+      title: post.seoTitle,
+      description: post.description,
+      url,
+      image: `${SITE_URL}${post.image}`,
+      type: 'article',
+      published: post.published,
+      modified: post.updated,
+    })
+    await yaz(`blog/${post.slug}`, html, await sayfaHtml(`/blog/${post.slug}`), {
+      jsonLd: blogPostJsonLd(post),
+      jsonLdId: 'blog-post-jsonld',
+    })
+  }
+} finally {
+  await vite.close()
+}
+
+// 404.html: Vercel, dosyası ya da yönlendirmesi olmayan her istekte (ör. /olmayan-sayfa, eski /magaza/:slug, olmayan
+// /blog/:slug) bunu HTTP 404 ile sunar. Kökü boştur: uygulama adrese göre NotFound ya da "bulunamadı" görünümünü çizer.
+// JS çalışmadan önce de noindex ve kanoniksiz.
 let html404 = setTitle(anaSayfaSssCikar(baseHtml), 'Sayfa bulunamadı | MicronForge')
 html404 = setMeta(html404, 'name', 'robots', 'noindex, follow')
 html404 = html404.replace(/\s*<link[^>]+rel=["']canonical["'][^>]*>/i, '').replace(/\s*<noscript>[\s\S]*?<\/noscript>/i, '')
@@ -141,9 +203,9 @@ const urls = [
     changefreq: 'monthly',
     priority: product.id === 'ozel-figur' ? '0.8' : '0.7',
   })),
-  { loc: blogUrl, changefreq: 'weekly', priority: '0.9', lastmod: blogPosts[0].updated },
+  { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.9', lastmod: blogPosts[0].updated },
   ...blogPosts.map((post) => ({
-    loc: `${blogUrl}/${post.slug}`,
+    loc: `${SITE_URL}/blog/${post.slug}`,
     changefreq: 'monthly',
     priority: '0.8',
     lastmod: post.updated,
@@ -181,4 +243,4 @@ ${blogPosts.map((post) => `    <item>
 `
 await writeFile(resolve(distRoot, 'feed.xml'), rss, 'utf8')
 
-console.log(`Prerendered ${blogPosts.length + 1} blog pages, 404.html, sitemap.xml and feed.xml.`)
+console.log(`Ön-render: ${sayfaSayisi} sayfa (ana sayfa, mağaza, ${products.length} ürün, blog ve ${blogPosts.length} yazı), 404.html, sitemap.xml, feed.xml.`)

@@ -8,7 +8,8 @@ import Ikon from '../temel/Ikon'
 import SayfaBasligi from '../yerlesim/SayfaBasligi'
 import UrunKarti from './UrunKarti'
 import KategoriSekmeleri from './KategoriSekmeleri'
-import { products, filters, SITE } from '../../data/products'
+import { products, filters } from '../../data/products'
+import { magazaJsonLd, MAGAZA_JSONLD_ID } from '../../data/sayfaSeo'
 import { INSTAGRAM_KULLANICI, INSTAGRAM_URL, WA_GENEL_MESAJ, waBaglanti } from '../../data/iletisim'
 import useJsonLd from '../../hooks/useJsonLd'
 
@@ -34,21 +35,9 @@ export default function Magaza() {
     setParams(yeni, { replace: true })
   }
 
-  const jsonLd = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'MicronForge mağazası',
-      itemListElement: products.map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        url: `${SITE}/magaza/${p.id}`,
-        name: p.name,
-      })),
-    }),
-    []
-  )
-  useJsonLd('shop-itemlist-jsonld', jsonLd)
+  // Ürün listesi JSON-LD'si src/data/sayfaSeo.js'te (ön-render de aynısını <head>'e yazar); useMemo: her render'da yeni nesne olmasın
+  const jsonLd = useMemo(() => magazaJsonLd(), [])
+  useJsonLd(MAGAZA_JSONLD_ID, jsonLd)
 
   const gecis = { duration: azHareket ? 0 : 0.16, ease: [0.2, 0, 0, 1] }
 
