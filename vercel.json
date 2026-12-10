@@ -3,7 +3,11 @@
     { "source": "/magaza", "destination": "/magaza/index.html" },
     { "source": "/magaza/:slug", "destination": "/magaza/:slug/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" }
+    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
+    { "source": "/kisiye-ozel-figur", "destination": "/kisiye-ozel-figur/index.html" },
+    { "source": "/mimari-maket", "destination": "/mimari-maket/index.html" },
+    { "source": "/sanayi-prototipi", "destination": "/sanayi-prototipi/index.html" },
+    { "source": "/3d-baski-fiyatlari", "destination": "/3d-baski-fiyatlari/index.html" }
   ],
   "headers": [
     {

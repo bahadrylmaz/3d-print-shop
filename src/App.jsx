@@ -8,6 +8,7 @@ const ShopPage = lazy(() => import('./pages/ShopPage'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail'))
 const BlogPage = lazy(() => import('./pages/BlogPage'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
+const HizmetSayfasi = lazy(() => import('./pages/HizmetSayfasi'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollToTop() {
@@ -31,6 +32,8 @@ export function Uygulama() {
           <Route path="/magaza/:slug" element={<ProductDetail />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          {/* Hizmet sayfaları (src/data/hizmetler.js). Sabit yollar (/magaza, /blog) önceliklidir; bilinmeyen adres 404 görünümünü alır. */}
+          <Route path="/:hizmetSlug" element={<HizmetSayfasi />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

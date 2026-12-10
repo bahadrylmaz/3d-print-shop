@@ -19,9 +19,9 @@ const SUTUNLAR = [
     baslik: 'İşler',
     ogeler: [
       { etiket: 'Koleksiyon ve dekor', href: '/#koleksiyon-dekor' },
-      { etiket: 'Kişiye özel figür', href: '/#kisiye-ozel-figur' },
-      { etiket: 'Mimari maket', href: '/#mimari-maket' },
-      { etiket: 'Sanayi prototipi', href: '/#sanayi-prototipi' },
+      { etiket: 'Kişiye özel figür', to: '/kisiye-ozel-figur' },
+      { etiket: 'Mimari maket', to: '/mimari-maket' },
+      { etiket: 'Sanayi prototipi', to: '/sanayi-prototipi' },
       { etiket: 'Toplu sipariş', href: '/#order' },
     ],
   },
@@ -36,7 +36,7 @@ const SUTUNLAR = [
   {
     baslik: 'Bilgi',
     ogeler: [
-      { etiket: 'Fiyat', href: '/#pricing' },
+      { etiket: 'Fiyat', to: '/3d-baski-fiyatlari' },
       { etiket: 'SSS', href: '/#faq' },
       { etiket: 'Mağaza', to: '/magaza' },
       { etiket: 'Rehber', to: '/blog' },

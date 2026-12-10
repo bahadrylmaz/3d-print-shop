@@ -445,13 +445,14 @@ Karakter sayıları kontrol edildi.
 
 | Rota | Title (≤ 60) | Meta description (≤ 155) |
 |---|---|---|
-| `/` | SLA Reçine 3D Baskı Manisa ve İzmir \| MicronForge (49) | Manisa'da SLA reçine 3D baskı atölyesi: kişiye özel figür, mimari maket, sanayi prototipi, dekor. Fotoğraf gönderin, fiyat ve süreyi yazalım. (141) |
+| `/` | 3D Baskı Manisa ve İzmir: SLA Reçine Atölyesi \| MicronForge (59) | Manisa'da SLA reçine 3D baskı atölyesi: kişiye özel figür, mimari maket, sanayi prototipi, dekor. Fotoğraf gönderin, fiyat ve süreyi yazalım. (141) |
 | `/magaza` | Mağaza \| Reçine Figür ve Dekor Parçaları · MicronForge (54) | Atölyede basılmış reçine dekor ve koleksiyon parçaları. Ölçü, malzeme ve üretim süresi her üründe yazılı. Sipariş WhatsApp'tan, Manisa ve İzmir'e elden. (152) |
 | `/magaza/:slug` | `{Ürün adı}` \| MicronForge Mağaza (31 + ad; ad 29 karakteri geçerse " \| MicronForge" kullan) | `{Ürün adı}`: `{desc}` `{Malzeme}`, SLA reçine 3D baskı. Manisa ve İzmir'de elden teslim, Türkiye geneline kargo. (Dev: 155'i geçerse `desc` kısaltılır.) |
 | `/magaza/:slug` (bulunamadı) | Ürün bulunamadı \| MicronForge (29) | Bu ürün mağazada artık yok. Atölyede basılan diğer parçalara mağazadan bakabilirsiniz. (86) |
 | `/blog` | 3D Baskı Rehberi: Figür, Maket, Prototip \| MicronForge (54) | Manisa'da SLA reçine 3D baskı üzerine notlar: OSB prototipi, fotoğraftan figür, mimari maket ölçeği, reçine ve FDM karşılaştırması. (131) |
 | `/blog/:slug` | `post.seoTitle` (mevcutlar 44-52 karakter, değişmesin) | `post.description` (bir istisna aşağıda) |
 | `/blog/:slug` (bulunamadı) | Yazı bulunamadı \| MicronForge Rehber (36) | Aradığınız yazı yayından kaldırılmış olabilir. Diğer 3D baskı rehberleri blog sayfasında. (89) |
+| `/kisiye-ozel-figur`, `/mimari-maket`, `/sanayi-prototipi`, `/3d-baski-fiyatlari` | `seoTitle` (`src/data/hizmetler.js`, 50-59) | `description` (aynı dosya, 133-151). Sayfa metinleri bu belgedeki doğrulanmış bilgilerden yazıldı; yeni sayı eklemeden önce burayı güncelleyin. |
 
 Open Graph ve Twitter (`index.html`):
 - og:title / twitter:title: MicronForge \| Manisa SLA Reçine 3D Baskı Atölyesi (49)

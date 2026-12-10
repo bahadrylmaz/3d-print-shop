@@ -1,9 +1,9 @@
 // Derleme sonrası ön-render (npm run build): vite build'in ürettiği dist/index.html kabuğundan her gerçek sayfa için
-// statik HTML yazar: ana sayfa (dist/index.html), /magaza, 13 ürün, /blog ve yazılar. Her sayfanın <head>'i kendi başlık,
+// statik HTML yazar: ana sayfa (dist/index.html), /magaza, 13 ürün, /blog, yazılar ve hizmet sayfaları (src/data/hizmetler.js). Her sayfanın <head>'i kendi başlık,
 // açıklama, kanonik, paylaşım görseli ve JSON-LD'sini taşır; <div id="root"> içinde sayfanın kendisi çizilidir
 // (scripts/ssr.js). Böylece JS çalıştırmayan botlar (AI tarayıcıları, WhatsApp/Instagram önizlemesi) sayfayı görür ve
 // içerik JS inmeden ekrana gelir. Ayrıca 404.html, sitemap.xml ve feed.xml yazılır.
-// Vercel yönlendirmesi (vercel.json): /magaza ve /blog adresleri bu dosyalara gider; listede olmayan her adres 404.html'i
+// Vercel yönlendirmesi (vercel.json): /magaza, /blog ve hizmet adresleri bu dosyalara gider; listede olmayan her adres 404.html'i
 // HTTP 404 ile alır.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -89,10 +89,12 @@ const vite = await createServer({
 let sayfaHtml
 let products
 let seo
+let hizmetVerisi
 try {
   ;({ sayfaHtml } = await vite.ssrLoadModule('/scripts/ssr.js'))
   ;({ products } = await vite.ssrLoadModule('/src/data/products.js'))
   seo = await vite.ssrLoadModule('/src/data/sayfaSeo.js')
+  hizmetVerisi = await vite.ssrLoadModule('/src/data/hizmetler.js')
 } catch (hata) {
   await vite.close()
   throw hata
@@ -183,6 +185,24 @@ try {
       jsonLdId: 'blog-post-jsonld',
     })
   }
+
+  // Hizmet sayfaları: görseli olmayan (fiyat) sayfa genel paylaşım görselini alır.
+  for (const hizmet of hizmetVerisi.hizmetler) {
+    await yaz(
+      hizmet.slug,
+      setPageMeta({
+        html: baseHtml,
+        title: hizmet.seoTitle,
+        description: hizmet.description,
+        url: hizmetVerisi.hizmetUrl(hizmet),
+        image: hizmet.image ? `${SITE_URL}${hizmet.image}` : `${SITE_URL}/og-image.png`,
+        imageWidth: hizmet.image ? 1440 : 1200,
+        imageHeight: hizmet.image ? 960 : 630,
+      }),
+      await sayfaHtml(`/${hizmet.slug}`),
+      { jsonLd: hizmetVerisi.hizmetJsonLd(hizmet), jsonLdId: hizmetVerisi.HIZMET_JSONLD_ID },
+    )
+  }
 } finally {
   await vite.close()
 }
@@ -197,6 +217,11 @@ await writeFile(resolve(distRoot, '404.html'), html404, 'utf8')
 
 const urls = [
   { loc: `${SITE_URL}/`, changefreq: 'weekly', priority: '1.0' },
+  ...hizmetVerisi.hizmetler.map((hizmet) => ({
+    loc: hizmetVerisi.hizmetUrl(hizmet),
+    changefreq: 'monthly',
+    priority: '0.9',
+  })),
   { loc: `${SITE_URL}/magaza`, changefreq: 'weekly', priority: '0.9' },
   ...products.map((product) => ({
     loc: `${SITE_URL}/magaza/${product.id}`,
@@ -243,4 +268,4 @@ ${blogPosts.map((post) => `    <item>
 `
 await writeFile(resolve(distRoot, 'feed.xml'), rss, 'utf8')
 
-console.log(`Ön-render: ${sayfaSayisi} sayfa (ana sayfa, mağaza, ${products.length} ürün, blog ve ${blogPosts.length} yazı), 404.html, sitemap.xml, feed.xml.`)
+console.log(`Ön-render: ${sayfaSayisi} sayfa (ana sayfa, mağaza, ${products.length} ürün, blog, ${blogPosts.length} yazı ve ${hizmetVerisi.hizmetler.length} hizmet sayfası), 404.html, sitemap.xml, feed.xml.`)

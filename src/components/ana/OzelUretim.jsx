@@ -1,10 +1,11 @@
 import Bolum from '../temel/Bolum'
-import { Buton } from '../temel/Buton'
+import { Buton, MetinBaglanti } from '../temel/Buton'
 import UrunGorseli from '../temel/UrunGorseli'
 
 // Ana sayfa 3. bölüm "Atölyede basılanlar": dört iş türü, bento düzeninde dört kart.
 // 1280: üst sıra fotoğraflı geniş kart (7 kol) + vurgu zeminli kart (5 kol); alt sıra 5 + 7 kol. 375: alt alta.
-// Çapalar: #ozel-uretim (bölüm), #services (eski bağlantılar), her kartın kendi id'si (footer bağlantıları).
+// Çapalar: #ozel-uretim (bölüm), #services (eski bağlantılar), her kartın kendi id'si (eski footer bağlantıları).
+// sayfa: kartın altındaki bağlantı (hizmet sayfaları src/data/hizmetler.js; koleksiyon için mağaza).
 const ISLER = [
   {
     id: 'koleksiyon-dekor',
@@ -12,6 +13,7 @@ const ISLER = [
     metin:
       'Elde boyanmış karakter figürleri, chibi setler ve şeffaf reçineden dekor parçaları. 32 mm ve 75 mm masa oyunu figürü, kaide ve diorama parçası da basıyoruz. Renkli reçinede parça boyanmadan teslim edilebilir.',
     alt: 'Boyalı, şeffaf ve renkli reçine',
+    sayfa: { to: '/magaza', etiket: 'Mağazaya bakın' },
     foto: { src: '/shop/chibi-set-genis-1.jpg', alt: 'Beyaz masada yan yana duran altı chibi figür, çimenli kaideleriyle' },
     yer: 'md:col-span-7',
     zemin: 'bg-kirec shadow-kart',
@@ -22,6 +24,7 @@ const ISLER = [
     metin:
       'Bir fotoğraftan yola çıkıp modeli biz hazırlıyoruz. Baskıdan önce dijital ön izlemeyi size gönderiyoruz; yüz, saç, poz ve kaide onayınızdan sonra baskıya geçiyoruz. Çift figürü, evcil hayvan minyatürü, isimli figür ya da yayıncı masa standı olabilir.',
     alt: 'Boyasız, astarlı ya da boyalı teslim (boya ayrıca konuşulur)',
+    sayfa: { to: '/kisiye-ozel-figur', etiket: 'Figür sürecine bakın' },
     adimlar: ['Fotoğraf', 'Dijital ön izleme', 'Onayınız', 'Baskı'],
     yer: 'md:col-span-5',
     zemin: 'bg-recine-acik',
@@ -32,6 +35,7 @@ const ISLER = [
     metin:
       "1/100, 1/200 ve 1/500 ölçekte insan, ağaç, mobilya, araç, sokak elemanı ve cephe detayı. Manisa Celal Bayar Üniversitesi ve İzmir'deki mimarlık öğrencilerine jüri dönemlerinde 24-48 saatte ekspres baskı yapıyoruz.",
     alt: '1/100 · 1/200 · 1/500',
+    sayfa: { to: '/mimari-maket', etiket: 'Maket ayrıntılarına bakın' },
     yer: 'md:col-span-5',
     zemin: 'bg-tas',
   },
@@ -41,6 +45,7 @@ const ISLER = [
     metin:
       "Manisa OSB'deki üreticiler için elektronik kutu ve kapak, sunum modeli ve kalıp öncesi kontrol numunesi. Darbeye dayanıklı Tough (ABS benzeri) reçine kullanıyoruz. İlk numune onaylandıktan sonra adet fiyatını ayrıca çıkarıyoruz. Dosyalarınızı izniniz olmadan kimseyle paylaşmıyoruz.",
     alt: 'Otomotiv yan sanayi · Beyaz eşya · Elektronik',
+    sayfa: { to: '/sanayi-prototipi', etiket: 'Prototip ayrıntılarına bakın' },
     yer: 'md:col-span-7',
     zemin: 'bg-tas',
   },
@@ -96,6 +101,9 @@ export default function OzelUretim() {
               </ol>
             )}
             <p className="m-0 mt-auto pt-5 text-small text-sis">{is.alt}</p>
+            <MetinBaglanti to={is.sayfa.to} className="mt-2 self-start">
+              {is.sayfa.etiket}
+            </MetinBaglanti>
           </div>
         </article>
       ))}

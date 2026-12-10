@@ -200,6 +200,9 @@ export default function TeklifFormu() {
             reçine, yüzey işlemi (boyasız, astarlı ya da boyalı), adet ve modelleme ihtiyacı. Çok adetli işlerde aynı
             tablaya birden fazla parça yerleştiği için birim fiyat düşebilir.
           </p>
+          <p className="m-0 mt-1 text-small">
+            <MetinBaglanti to="/3d-baski-fiyatlari">Boyut bantlarına bakın</MetinBaglanti>
+          </p>
         </div>
       </div>
 

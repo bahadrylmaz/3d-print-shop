@@ -4,7 +4,7 @@
 import { products, SITE } from './products'
 
 export const ANA_SAYFA_SEO = {
-  title: 'SLA Reçine 3D Baskı Manisa ve İzmir | MicronForge',
+  title: '3D Baskı Manisa ve İzmir: SLA Reçine Atölyesi | MicronForge',
   description:
     "Manisa'da SLA reçine 3D baskı atölyesi: elde boyanmış koleksiyon figürü, kişiye özel figür, mimari maket, sanayi prototipi. Fotoğraf gönderin, fiyatı yazalım.",
 }
