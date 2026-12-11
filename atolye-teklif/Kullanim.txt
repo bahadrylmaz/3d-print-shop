@@ -1,0 +1,44 @@
+MicronForge • Teklif masası
+
+Mac üzerinde “Teklif Masasını Aç.command” dosyasını çift tıkla. Web adresi
+http://127.0.0.1:4387/ olarak sabittir. Node.js kuruluysa yerel sunucu açılır.
+Alternatif olarak bu klasörde “node server.mjs” komutunu çalıştırabilirsin.
+Mağaza projesinin kök dizininden “npm run teklif” de aynı ekranı açmak için
+sunucuyu başlatır. index.html doğrudan açıldığında çekirdek hesap çevrimdışı çalışır.
+
+İlk teklif
+1. Parça adını ve adedi gir. İstersen WhatsApp talebini yapıştırıp cihazda
+   ayıkla. “Codex ile ayıkla” yalnız basıldığında metni oturum açılmış Codex CLI
+   üzerinden işler. Gelen alanları kontrol et.
+2. Satış fiyatı için satılacak parçaların toplam net ağırlığını gram olarak
+   gir. Boyasız parçalar 7 TL/g, boyalı parçalar 9 TL/g. Boyalı işte hem büyük
+   hem çok detaylı kaç parça varsa o adedi gir. Her biri için 300 TL eklenir.
+   Örnek: Tek parça 100 g ise boyasız 700 TL, boyalı 900 TL, büyük ve çok
+   detaylı boyalı 1.200 TL. Satış teklifi için maliyet alanları isteğe bağlıdır.
+3. Atölye maliyeti için destekler ve tüm tablalar dahil gerçek veya tahmini
+   reçine tüketimini gir. Anycubic reçine maliyeti 0,70 TL/g veya 0,70 TL/mL.
+   GOO V3 dosyaları toplam reçine hacmi ve makine süresini doldurur.
+   Satılacak parçaların net ağırlığı gram cinsinden ayrıca girilir.
+4. Makine, işçilik, sarf ve fire maliyetini takip etmek için kendi tarifeni
+   gir. İşçilik süresine hazırlık, yıkama, kürleme ve destek temizliği dahildir.
+5. Teklifi kaydet. Müşteri çıktısını “Müşteri PDF’i / yazdır” ile al.
+   Üretim bitince kaydı aç, gerçek toplamları gir ve maliyet farkını incele.
+
+Birden fazla ürünle teklif
+“Kalemlere ayır” mevcut gramajı ve adedi ilk kaleme taşır. Her yeni kaleme
+ürün adı, adet, bir parçanın net gramı ve boya tercihi gir. Ek boya ücretini
+yalnızca seçtiğin kalemdeki uygun parça adedine uygular. Atölye giderlerini
+tüm sipariş için bir kez gir. Satış ve tahmini gider tamamlandığında kazanç
+ve satış üzerinden kâr yüzdesi görünür.
+
+Müşteri takibi ve çıktı
+Sipariş alanında aşama, son geçerlilik tarihi ve müşteriye gösterilecek notu
+belirleyebilirsin. Kayıttan sonra oluşan MF numarası PDF'de ve arşivde
+görünür. Kayıtlarda bu numara, müşteri, iş veya parça adıyla ara. Aşama
+filtresiyle yanıt bekleyen, onaylanan, üretimdeki ve kapanan işleri bul.
+Müşteri PDF'inde kalemlerin miktarı, gramajı, tarifesi, ek boyası ve tutarı
+yer alır. Atölye notları ve kâr yalnızca yerel atölye ekranında görünür.
+
+Kayıtlar aynı adres ve tarayıcının yerel depolamasında tutulur. Gizli pencere
+geçicidir. Tarayıcı site verilerini silmek kayıtları da kaldırır. Bu yerel
+aracı açmak müşteri siparişi göndermez veya yazıcıyı çalıştırmaz.

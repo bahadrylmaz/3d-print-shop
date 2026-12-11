@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quantity": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "resin": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "color": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "finish": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "painted",
+        "unpainted",
+        null
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "quantity",
+    "resin",
+    "color",
+    "deadline",
+    "notes",
+    "finish"
+  ],
+  "additionalProperties": false
+}

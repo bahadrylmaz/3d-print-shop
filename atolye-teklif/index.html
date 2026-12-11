@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Teklif masası · MicronForge</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./goo.js"></script>
+  <script defer src="./engine.js"></script>
+  <link rel="stylesheet" href="./line-editor.css">
+  <script defer src="./line-editor.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="screen">
+    <header class="top"><div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">m</span>MicronForge</div>
+      <nav aria-label="Atölye"><button id="editorNav" type="button" aria-current="page">Teklif masası</button><button id="archiveNav" type="button">Kayıtlar <span id="count">0</span></button></nav>
+    </div></header>
+    <main>
+      <section id="editor">
+        <div class="intro"><div><h1>Teklif masası</h1><p id="subheading">Reçine baskı maliyeti, müşteri teklifi ve iş kapanışı.</p></div><button class="quiet" type="button" id="newQuote">Yeni teklif</button></div>
+        <div class="layout">
+          <div class="flow">
+            <form id="quoteForm" autocomplete="off">
+            <div id="legacySaleNote" class="legacy-note" hidden>
+              <p>Bu teklif önceki maliyet ve marj tarifesiyle kaydedildi.</p>
+              <button id="copyLegacy" type="button" class="quiet">Yeni tarifeyle kopyala</button>
+            </div>
+            <fieldset id="editFields" class="flat">
+              <section class="card sale-card" id="saleSection">
+                <div class="card-head"><h2>Satış fiyatı</h2><button type="button" class="quiet" id="multiToggle" aria-controls="lineEditor" aria-expanded="false">Kalemlere ayır</button></div>
+                <fieldset id="simpleSale" class="flat">
+                <div class="fields">
+                  <label>Satılacak parçaların toplam net ağırlığı<div class="unit-input"><input id="saleGrams" type="number" required min="0.000001" max="10000000" step="any" placeholder="Örn. 100" aria-describedby="gramHelp"><span>g</span></div></label>
+                  <label>Boya seçimi<select class="finish-select" id="finish"><option value="unpainted">Boyasız · 7 TL/g</option><option value="painted">Boyalı · 9 TL/g</option></select></label>
+                  <label id="detailWrap" hidden>Büyük ve çok detaylı boyalı parça sayısı<div class="unit-input"><input id="detailPieces" type="number" min="0" step="1" value="0" disabled aria-describedby="extraHelp"><span>adet</span></div><span class="field-note" id="extraHelp">Bu parçaların her biri için 300 TL ek boya ücreti.</span></label>
+                </div>
+                <p id="gramHelp" class="hint tail">Tüm siparişin desteksiz parça ağırlığını gram olarak gir. Dilimleyicideki destekler ve fire atölye maliyetine yazılır.</p>
+                </fieldset>
+                <p id="modeHelp" class="feedback" role="status"></p>
+                <fieldset class="flat" id="multiSale" hidden disabled><legend class="sr-only">Teklif kalemleri</legend><div id="lineEditor"></div></fieldset>
+              </section>
+              <section class="card">
+                <h2>Sipariş</h2>
+                <div class="fields">
+                  <label>Parça / iş adı<input id="title" required maxlength="160" placeholder="Örn. Masaüstü maket"></label>
+                  <label>Müşteri<input id="customer" maxlength="160" placeholder="İsim veya firma"></label>
+                </div>
+                <details id="requestPanel" class="fold"><summary>Müşteri mesajından doldur</summary><div class="fold-body">
+                  <label>Talep metni<textarea id="request" maxlength="8000" rows="3" placeholder="WhatsApp mesajını veya siteden gelen talebi yapıştır."></textarea></label>
+                  <div class="actions"><button type="button" id="extract" class="quiet">Cihazda ayıkla</button><button type="button" id="extractAI" class="quiet">Codex ile ayıkla</button></div>
+                  <p class="hint">Codex düğmesi talep metnini yapay zekâya gönderir. Cihazda ayıklama çevrimdışı çalışır. Doldurulan alanları kontrol et.</p>
+                  <p id="parseMessage" class="feedback" role="status"></p>
+                </div></details>
+                <div class="fields small-fields">
+                  <label id="quantityLabel">Adet<input id="quantity" type="number" required min="1" max="1000000" step="1" value="1"></label>
+                  <label>Reçine<input id="resinName" maxlength="120" value="Anycubic"></label>
+                  <label>Renk<input id="color" maxlength="80"></label>
+                  <label>Talep edilen teslim<input id="deadline" maxlength="100" placeholder="Örn. 28 Kasım"></label>
+                </div>
+                <div class="fields followup-fields">
+                  <label>Teklif aşaması<select id="stage" class="finish-select"><option value="prepared">Hazırlandı</option><option value="waiting">Yanıt bekleniyor</option><option value="approved">Onaylandı</option><option value="production">Üretimde</option></select></label>
+                  <label>Teklifin son geçerlilik tarihi<input type="date" id="validUntil"></label>
+                </div>
+                <label class="notes">Müşteri teklifine eklenecek not<textarea id="customerNote" maxlength="1000" rows="2" placeholder="Örn. Boya tonu üretimden önce numuneyle onaylanacaktır."></textarea></label>
+                <label class="notes">Atölye notu<textarea id="notes" maxlength="3000" rows="2" placeholder="Yüzey beklentisi, destek temizliği veya özel istek"></textarea></label>
+                <div class="attachment"><label class="file-label" for="stl">STL dosyası seç<input id="stl" type="file" accept=".stl"></label><span id="stlInfo">Dosya isteğe bağlı · ölçüler mm varsayılır</span><button type="button" class="link" id="removeSTL" hidden>Kaldır</button></div>
+              </section>
+              <section class="card">
+                <h2>Üretim maliyeti</h2>
+                <p class="hint heading-hint">Giderlerini izlemek için tüm tablaların toplamlarını gir. Aynı tablada basılan parçalar için süreyi bir kez say.</p>
+                <div class="attachment goo"><label class="file-label" for="goo">Dilimlenmiş .goo seç<input id="goo" type="file" accept=".goo" multiple></label><span id="gooInfo">Tüm tablaları seçerek reçine ve süreyi aktarabilirsin.</span></div>
+                <p id="gooMessage" class="feedback" role="status"></p>
+                <div class="fields">
+                  <label>Harcanacak reçine (destekler dahil)<div class="unit-input"><input id="amount" type="number" min="0.000001" max="10000000" step="any" placeholder="0"><select id="unit" aria-label="Reçine birimi"><option value="ml">mL</option><option value="g">g</option></select></div></label>
+                  <label>Toplam baskı süresi<div class="unit-input"><input id="hours" type="number" min="0.000001" max="100000" step="any" placeholder="Örn. 2,5"><span>saat</span></div></label>
+                  <label>Toplam işçilik<div class="unit-input"><input id="minutes" type="number" min="0" max="10000000" step="any" placeholder="Hazırlık + son işlem"><span>dk</span></div></label>
+                  <label>Toplam sarf gideri<div class="unit-input"><input id="consumables" type="number" min="0" max="100000000" step="any" placeholder="IPA, eldiven, ambalaj"><span>TL</span></div></label>
+                </div>
+              </section>
+              <section class="card">
+                <h2>Atölye maliyet tarifesi</h2><p class="hint heading-hint">Anycubic reçine maliyeti 0,70 TL/g veya 0,70 TL/mL. Bildiğin maliyetleri gir. Gideri olmayan kaleme 0 yazabilirsin.</p>
+                <div class="fields">
+                  <label>Reçine maliyeti (hacim)<div class="unit-input"><input id="rateMl" type="number" min="0" max="1000000" step="any" value="0.70"><span>TL/mL</span></div></label>
+                  <label>Reçine maliyeti (ağırlık)<div class="unit-input"><input id="rateG" type="number" min="0" max="1000000" step="any" value="0.70"><span>TL/g</span></div></label>
+                  <label>Makine saati<div class="unit-input"><input id="machineRate" type="number" min="0" max="1000000" step="any" placeholder="Elektrik + makine payı"><span>TL/sa</span></div></label>
+                  <label>İşçilik saati<div class="unit-input"><input id="laborRate" type="number" min="0" max="1000000" step="any" placeholder="Atölye tarifesi"><span>TL/sa</span></div></label>
+                  <label>Fire payı<div class="unit-input"><input id="wastePct" type="number" min="0" max="100" step="any" placeholder="0–100"><span>%</span></div></label>
+                </div>
+                <p class="hint tail">Fire payı tahmini reçine ve makine maliyetine uygulanır.</p>
+              </section>
+            </fieldset></form>
+            <section class="card actual-card" id="actualPanel" hidden>
+              <h2>Gerçekleşen maliyet</h2><p class="hint heading-hint">İş bitince yeniden baskılar dahil gerçek toplamları gir. Kayıtlı teklifin tarifeleri kullanılır.</p>
+              <form id="actualForm"><fieldset id="actualFields" class="flat">
+                <div class="fields">
+                  <label>Harcanan reçine<div class="unit-input"><input id="actualAmount" type="number" required min="0" max="10000000" step="any"><select id="actualUnit" aria-label="Gerçekleşen reçine birimi"><option value="ml">mL</option><option value="g">g</option></select></div></label>
+                  <label>Makine süresi<div class="unit-input"><input id="actualHours" type="number" required min="0" max="100000" step="any"><span>saat</span></div></label>
+                  <label>İşçilik<div class="unit-input"><input id="actualMinutes" type="number" required min="0" max="10000000" step="any"><span>dk</span></div></label>
+                  <label>Sarf gideri<div class="unit-input"><input id="actualConsumables" type="number" required min="0" max="100000000" step="any"><span>TL</span></div></label>
+                </div>
+                <button class="quiet close-job" type="submit">İşi kapat</button>
+              </fieldset></form>
+              <div id="actualResult" class="actual-result" hidden></div>
+              <p id="actualMessage" class="feedback" role="status"></p>
+            </section>
+          </div>
+          <aside class="summary-wrap"><section class="summary">
+            <div class="summary-head"><span>Teklif özeti</span><span class="summary-tag" id="quoteStatus">Taslak</span></div>
+            <div class="total-label">Müşteriye satış fiyatı</div><strong class="big" id="price">—</strong><span id="unitPrice" class="unit-price">Birim fiyat hesaplanacak</span>
+            <dl id="salesBreakdown"></dl>
+            <div class="ruler"></div>
+            <h3 class="cost-caption">Atölye maliyeti</h3>
+            <dl id="breakdown"></dl>
+            <dl id="profitSummary" class="profit-summary"></dl>
+            <p id="summaryHint" class="summary-hint">Satış için parçaların toplam gramını gir.</p>
+            <button class="primary" type="submit" form="quoteForm" id="saveQuote">Teklifi kaydet</button>
+            <button class="print-btn" type="button" id="printQuote">Müşteri PDF’i / yazdır</button>
+            <p id="saveMessage" class="feedback" role="status"></p>
+          </section><div class="machine"><span class="machine-icon" aria-hidden="true"></span><div><strong>Elegoo Saturn 4 Ultra 16K</strong><span>MSLA · Reçine baskı</span></div></div></aside>
+        </div>
+      </section>
+      <section id="archive" hidden><div class="intro"><div><h1>Kayıtlar</h1><p>Bu tarayıcıda saklanan teklifler ve kapanan işler.</p></div><button id="newFromArchive" type="button" class="quiet">Yeni teklif</button></div><div class="archive-tools">
+        <label>Kayıtlarda ara<input id="searchRecords" type="search" placeholder="Müşteri, iş, parça veya teklif no"></label>
+        <label>Aşama<select id="stageFilter" class="finish-select"><option value="">Tümü</option><option value="prepared">Hazırlandı</option><option value="waiting">Yanıt bekleniyor</option><option value="approved">Onaylandı</option><option value="production">Üretimde</option><option value="closed">Kapandı</option></select></label>
+      </div><div id="records" class="records"></div></section>
+      <p id="storageStatus" role="status" class="feedback storage"></p>
+    </main>
+  </div>
+  <article id="printSheet" aria-label="Müşteri teklifi"></article>
+</body>
+</html>

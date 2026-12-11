@@ -1,0 +1,17 @@
+.le-rows {display:grid;gap:14px}
+.le-row {min-width:0;margin:0;padding:13px 15px 12px;border:1px solid var(--line);border-radius:12px}
+.le-row legend {padding:0 5px;font-size:.94rem;font-weight:650;color:#34456a}
+.le-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 15px}
+.le-fields .le-detail {grid-column:1/-1}
+.le-detail input {max-width:14rem}
+.le-bottom {border-top:1px solid var(--line);margin-top:14px;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.le-amount {display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap;min-width:0}
+.le-amount small,.le-amount [data-role="line-weight"] {font-size:.875rem;color:var(--muted)}
+.le-amount strong {font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--indigo)}
+.le-actions {display:flex;gap:4px}
+.le-action {padding:8px;border:0;border-radius:6px;background:transparent;color:var(--indigo);font-size:.9rem}
+.le-action:enabled:hover {background:#eaf0f9}
+.le-action:disabled {opacity:.48}
+.le-add {margin-top:14px}
+.le-add + [role=status]:not(:empty) {margin-top:8px}
+@media(max-width:480px){.le-fields{grid-template-columns:minmax(0,1fr)}.le-row{padding:10px}.le-actions{margin-left:auto}}
