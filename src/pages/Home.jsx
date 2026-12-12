@@ -18,13 +18,13 @@ import { ANA_SAYFA_SEO } from '../data/sayfaSeo'
 // Eski çapalar korunur: #hero, #services, #process, #materials, #order, #pricing, #faq.
 // Hero yelpazesi soldan sağa beş ürün (ortadaki en büyük); vitrin sekiz ürün. Kataloğun sırası değişse de seçim sabit kalsın diye id ile.
 const sec = (idler) => idler.map(getProduct).filter(Boolean)
-const heroKartlari = sec(['hulk', 'batman', 'venom', 'wolverine', 'kaptan-amerika'])
+const heroKartlari = sec(['hulk', 'batman', 'doktor-doom', 'venom', 'kaptan-amerika'])
 const vitrinUrunleri = sec([
+  'doktor-doom',
   'venom',
   'batman',
   'black-panther',
   'chibi-set',
-  'wolverine',
   'darth-vader',
   'ejderha',
   'keloglan',

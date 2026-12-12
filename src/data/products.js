@@ -12,6 +12,22 @@ const BOYALI = { material: 'El boyaması reçine', finish: 'Elde boyalı' }
 
 export const products = [
   {
+    id: 'doktor-doom',
+    name: 'Doktor Doom',
+    desc: 'Yeşil pelerin, gümüş zırh ve elinde maskesiyle ayakta duruş. Zincir, madalyonlar ve kemer elde boyandı; işlemeli kaidenin çatlakları yeşil.',
+    category: 'kahraman',
+    categoryLabel: 'Süper kahraman',
+    ...BOYALI,
+    featured: true,
+    photos: [
+      '/shop/doktor-doom-1.jpg',
+      '/shop/doktor-doom-2.jpg',
+      '/shop/doktor-doom-3.jpg',
+      '/shop/doktor-doom-4.jpg',
+      '/shop/doktor-doom-5.jpg',
+    ],
+  },
+  {
     id: 'venom',
     name: 'Venom',
     desc: 'Kıvrık dili, sivri dişleri ve göğsündeki beyaz amblemiyle parlak siyah figür. Dişler ve damarlar fırçayla tek tek işlendi.',

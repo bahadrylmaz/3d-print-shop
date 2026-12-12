@@ -372,7 +372,7 @@ Görsel alt metni: `{Ürün adı}, {malzeme} ile SLA reçine 3D baskı`
 
 - Marka satırı: **MicronForge**
 - Tanım: Manisa'da SLA reçine 3D baskı atölyesi. Kişiye özel figür, mimari maket, sanayi prototipi ve dekor parçaları basıyoruz. Manisa ve İzmir'e elden teslim, Türkiye'ye kargo.
-- Sütun **İşler**: Koleksiyon ve dekor · Kişiye özel figür · Mimari maket · Sanayi prototipi · Toplu sipariş
+- Sütun **İşler**: Koleksiyon ve dekor · Kişiye özel figür · Mimari maket · Sanayi prototipi · Eklemeli imalat · Toplu sipariş
 - Sütun **Malzemeler**: Standart reçine · Tough reçine · Renkli ve şeffaf reçine
 - Sütun **Bilgi**: Fiyat · SSS · Mağaza · Rehber
 - İletişim bloğu:
@@ -452,7 +452,7 @@ Karakter sayıları kontrol edildi.
 | `/blog` | 3D Baskı Rehberi: Figür, Maket, Prototip \| MicronForge (54) | Manisa'da SLA reçine 3D baskı üzerine notlar: OSB prototipi, fotoğraftan figür, mimari maket ölçeği, reçine ve FDM karşılaştırması. (131) |
 | `/blog/:slug` | `post.seoTitle` (mevcutlar 44-52 karakter, değişmesin) | `post.description` (bir istisna aşağıda) |
 | `/blog/:slug` (bulunamadı) | Yazı bulunamadı \| MicronForge Rehber (36) | Aradığınız yazı yayından kaldırılmış olabilir. Diğer 3D baskı rehberleri blog sayfasında. (89) |
-| `/kisiye-ozel-figur`, `/mimari-maket`, `/sanayi-prototipi`, `/3d-baski-fiyatlari` | `seoTitle` (`src/data/hizmetler.js`, 50-59) | `description` (aynı dosya, 133-151). Sayfa metinleri bu belgedeki doğrulanmış bilgilerden yazıldı; yeni sayı eklemeden önce burayı güncelleyin. |
+| `/kisiye-ozel-figur`, `/mimari-maket`, `/sanayi-prototipi`, `/eklemeli-imalat`, `/3d-baski-fiyatlari` | `seoTitle` (`src/data/hizmetler.js`, 50-59) | `description` (aynı dosya, 133-151). Sayfa metinleri bu belgedeki doğrulanmış bilgilerden yazıldı; yeni sayı eklemeden önce burayı güncelleyin. |
 
 Open Graph ve Twitter (`index.html`):
 - og:title / twitter:title: MicronForge \| Manisa SLA Reçine 3D Baskı Atölyesi (49)

@@ -22,6 +22,7 @@ const SUTUNLAR = [
       { etiket: 'Kişiye özel figür', to: '/kisiye-ozel-figur' },
       { etiket: 'Mimari maket', to: '/mimari-maket' },
       { etiket: 'Sanayi prototipi', to: '/sanayi-prototipi' },
+      { etiket: 'Eklemeli imalat', to: '/eklemeli-imalat' },
       { etiket: 'Toplu sipariş', href: '/#order' },
     ],
   },

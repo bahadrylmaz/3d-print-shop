@@ -1,4 +1,4 @@
-// Hizmet sayfaları (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /3d-baski-fiyatlari).
+// Hizmet sayfaları (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /eklemeli-imalat, /3d-baski-fiyatlari).
 // Amaç: "3d baskı manisa", "mimari maket baskı", "fotoğraftan figür" gibi aramalarda ana sayfanın tek başına
 // karşılayamadığı sorgulara kendi sayfasını vermek. Metinler docs/tasarim/METIN.md'deki doğrulanmış bilgilerden
 // (ölçüler, süreler, reçineler, politikalar) yazıldı; yeni sayı ya da söz eklerken önce oraya bakın.
@@ -235,6 +235,100 @@ export const hizmetler = [
     waMesaj: 'Merhaba, sanayi prototipi için numune bastırmak istiyorum.',
     cagri: 'Dosyanızı ya da ölçülü çiziminizi gönderin. Reçine önerisi ve numune fiyatıyla dönelim.',
     rehber: 'manisa-osb-hassas-prototip-3d-baski',
+  },
+  {
+    slug: 'eklemeli-imalat',
+    kisaAd: 'Eklemeli imalat',
+    hizmetTuru: 'Eklemeli imalat (SLA reçine 3D baskı)',
+    seoTitle: 'Eklemeli İmalat Manisa: SLA Reçine 3D Baskı | MicronForge',
+    description:
+      'Manisa’da eklemeli imalat: SLA reçineyle prototip, kalıp öncesi numune ve az adetli parça. 25 mikron katman, STL, OBJ ya da 3MF dosyadan.',
+    baslik: 'Eklemeli imalat,',
+    vurgu: 'katman katman',
+    giris:
+      'Parçayı dijital modelden, malzemeyi katman katman ekleyerek üretiyoruz. Prototip, numune ve az adetli parça için kalıp gerekmez.',
+    image: '/blog/manisa-3d-baski-rehberi.webp',
+    imageAlt: 'Manisa 3D baskı atölyesinde SLA reçine figür, mimari maket ve endüstriyel prototip örnekleri',
+    bilgiler: [
+      { etiket: 'Yöntem', deger: 'Reçine fotopolimerizasyonu (MSLA)' },
+      { etiket: 'Yazıcı', deger: 'Saturn 4 Ultra 16K' },
+      { etiket: 'Katman', deger: '25 ya da 50 mikron' },
+      { etiket: 'Tek parça', deger: '218 × 123 × 250 mm' },
+      { etiket: 'Dosya', deger: 'STL, OBJ, 3MF' },
+    ],
+    bolumler: [
+      {
+        baslik: 'Eklemeli imalat nedir',
+        paragraflar: [
+          'Eklemeli imalat parçayı malzemeyi katman katman ekleyerek üretir. İngilizcede additive manufacturing denir; günlük dilde 3D baskı aynı şeyi anlatır.',
+          'CNC gibi talaşlı yöntemler bloktan malzeme kaldırır. Plastik enjeksiyon önce kalıp ister. Eklemeli imalatta kalıp ya da takım gerekmez: dijital model hazırsa baskı ve kürleme 6-24 saat sürer.',
+        ],
+      },
+      {
+        baslik: 'Hangi yöntemi kullanıyoruz',
+        paragraflar: [
+          'ISO/ASTM 52900 standardı eklemeli imalatı yedi yöntem ailesine ayırır. Biz reçine banyosunda fotopolimerizasyon kullanıyoruz: sıvı reçine 405 nm UV ışıkla katman katman sertleşir.',
+          'Saturn 4 Ultra 16K MSLA yazıcıda 25 mikron katmanla basıyoruz; Tough reçinede katman 50 mikron. Her parça IPA ile yıkanır, UV ile kürlenir, destekleri elde temizlenir.',
+        ],
+      },
+      {
+        baslik: 'Hangi işler için uygun',
+        paragraflar: [
+          'Binlerce adetlik seri üretimde kalıp çoğu zaman daha ekonomiktir. Eklemeli imalat kalıptan önceki aşamada ve az adetli işlerde öne çıkar.',
+        ],
+        maddeler: [
+          'Kalıp öncesi kontrol numunesi',
+          'Elektronik kutu ve kapak prototipi',
+          'Sunum ve fuar modeli',
+          'Mimari maket parçaları',
+          'Az adetli özel parça ve figür',
+        ],
+      },
+      {
+        baslik: 'Malzeme seçimi',
+        paragraflar: ['Reçineyi parçanın ne yapacağına göre seçiyoruz. Emin değilseniz teklifte biz öneririz.'],
+        maddeler: [
+          'Standart reçine: en ince detay için. Figür ve makette kullanıyoruz; darbeye hassastır.',
+          'Tough reçine (ABS benzeri): darbeye dayanıklı. Prototip, montaj parçası ve fonksiyonel test için.',
+          'Renkli ve şeffaf reçine: renk reçinenin içinde, parça boyanmadan teslim edilebilir.',
+        ],
+      },
+      {
+        baslik: 'Dosyadan parçaya',
+        paragraflar: ['Dosyası hazır, onaylanmış bir işte toplam süre yaklaşık 48 saat.'],
+        maddeler: [
+          'Dosya: STL, OBJ ya da 3MF gönderin. Dosyanız yoksa ölçülü çizimden modeli biz hazırlarız.',
+          'Hazırlık: dilimleme, yönlendirme ve destekler bizde.',
+          'Baskı ve kürleme: 6-24 saat.',
+          'Teslim: Manisa ve İzmir’de elden, Türkiye’nin geri kalanına kargo.',
+        ],
+      },
+    ],
+    sorular: [
+      {
+        soru: 'Eklemeli imalat ile 3D baskı aynı şey mi?',
+        cevap:
+          'Aynı üretim yaklaşımını anlatır. Sanayide eklemeli imalat, günlük dilde 3D baskı denir. İkisinde de parça katman katman üretilir.',
+      },
+      {
+        soru: 'Hangi yöntemle basıyorsunuz?',
+        cevap:
+          'Şu an yalnız reçine yöntemiyle (SLA/MSLA) basıyoruz. Parçanız için reçinenin uygun olup olmadığını dosyanıza bakıp söyleriz.',
+      },
+      {
+        soru: 'Hangi dosya türlerini kabul ediyorsunuz?',
+        cevap:
+          'STL, OBJ ve 3MF. Dilimleme ve destekler bizde. Dosyanız yoksa ölçülü çizimden modeli biz hazırlarız.',
+      },
+      {
+        soru: 'Gönderdiğim dosyalar ne olacak?',
+        cevap:
+          'Yalnızca sizin işiniz için kullanılır. Özel tasarımları ve prototipleri izniniz olmadan kimseyle paylaşmıyor, çoğaltmıyoruz.',
+      },
+    ],
+    waMesaj: 'Merhaba, eklemeli imalat (3D baskı) ile parça ürettirmek istiyorum.',
+    cagri: 'Dosyanızı ya da ölçülü çiziminizi gönderin. Reçine önerisi ve tahmini fiyatla dönelim.',
+    rehber: 'sla-recineli-baski-mi-fdm-mi',
   },
   {
     slug: '3d-baski-fiyatlari',

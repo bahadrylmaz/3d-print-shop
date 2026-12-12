@@ -1,5 +1,5 @@
 // Derleme sonrası ön-render (npm run build): vite build'in ürettiği dist/index.html kabuğundan her gerçek sayfa için
-// statik HTML yazar: ana sayfa (dist/index.html), /magaza, 13 ürün, /blog, yazılar ve hizmet sayfaları (src/data/hizmetler.js). Her sayfanın <head>'i kendi başlık,
+// statik HTML yazar: ana sayfa (dist/index.html), /magaza, ürünler, /blog, yazılar ve hizmet sayfaları (src/data/hizmetler.js). Her sayfanın <head>'i kendi başlık,
 // açıklama, kanonik, paylaşım görseli ve JSON-LD'sini taşır; <div id="root"> içinde sayfanın kendisi çizilidir
 // (scripts/ssr.js). Böylece JS çalıştırmayan botlar (AI tarayıcıları, WhatsApp/Instagram önizlemesi) sayfayı görür ve
 // içerik JS inmeden ekrana gelir. Ayrıca 404.html, sitemap.xml ve feed.xml yazılır.

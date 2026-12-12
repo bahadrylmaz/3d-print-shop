@@ -7,6 +7,7 @@
     { "source": "/kisiye-ozel-figur", "destination": "/kisiye-ozel-figur/index.html" },
     { "source": "/mimari-maket", "destination": "/mimari-maket/index.html" },
     { "source": "/sanayi-prototipi", "destination": "/sanayi-prototipi/index.html" },
+    { "source": "/eklemeli-imalat", "destination": "/eklemeli-imalat/index.html" },
     { "source": "/3d-baski-fiyatlari", "destination": "/3d-baski-fiyatlari/index.html" }
   ],
   "headers": [

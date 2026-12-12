@@ -14,7 +14,7 @@ import useJsonLd from '../hooks/useJsonLd'
 import usePageSeo from '../hooks/usePageSeo'
 import NotFound from './NotFound'
 
-// Hizmet sayfası (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /3d-baski-fiyatlari). Veri: src/data/hizmetler.js.
+// Hizmet sayfası (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /eklemeli-imalat, /3d-baski-fiyatlari). Veri: src/data/hizmetler.js.
 // Görünüm blog yazısının aynısı (BlogPost.jsx): kısa gök bandı, kalın başlık, giriş, 16:9 kapak; altında solda yapışkan
 // "Kısaca" kartı (lg 3 kol), sağda 62ch okuma sütunu, SSS kartları, teklif paneli, sonda diğer işler. Yeni sınıf yok.
 // App.jsx'te "/:hizmetSlug" yolu buraya gelir; listede olmayan tek parçalı adres 404 görünümünü alır.
@@ -220,7 +220,7 @@ function HizmetIcerik({ hizmet }) {
           </h2>
           <MetinBaglanti to="/magaza">Mağazaya bakın</MetinBaglanti>
         </div>
-        <div className="col-span-full grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+        <div className="col-span-full grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {digerleri.map((h) => (
             <HizmetKarti key={h.slug} hizmet={h} />
           ))}
