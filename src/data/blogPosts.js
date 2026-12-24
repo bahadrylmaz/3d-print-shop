@@ -1,6 +1,13 @@
 export const SITE_URL = 'https://micronforge.shop'
 
-export const blogPosts = [
+// Yazı metinlerinde (intro, paragraphs, bullets, note, faqs.answer) iç bağlantı şöyle yazılır: [görünen metin](/kisiye-ozel-figur)
+// Sayfada bağlantıya çevrilir (components/blog/ZenginMetin.jsx); yapılandırılmış veriye duzMetin ile düz metin olarak girer.
+export const BAGLANTI_DESENI = /\[([^\]]+)\]\((\/[^)\s]*)\)/g
+export const duzMetin = (metin) => metin.replace(BAGLANTI_DESENI, '$1')
+
+// Yeni yazı: listenin sonuna ekleyin, sıralamayı aşağıdaki blogPosts yapar. Kurallar: docs/blog/REHBER.md,
+// denetim: npm run blog:kontrol.
+const yazilar = [
   {
     slug: 'manisa-3d-baski-hizmeti-rehberi',
     title: 'Manisa 3D Baskı Hizmeti: Figürden Sanayi Prototipine Doğru Seçim',
@@ -456,7 +463,137 @@ export const blogPosts = [
       },
     ],
   },
+  {
+    slug: 'sevgililer-gunu-cift-figuru',
+    title: 'Sevgililer Günü için Çift Figürü: Ne Zaman Başlamalı, Ne Göndermeli?',
+    linkedinBaslik: 'Sevgililer Günü için çift figürü: ocakta başlayın',
+    seoTitle: 'Sevgililer Günü Çift Figürü | Kişiye Özel 3D Baskı Hediye',
+    description:
+      'Sevgililer Günü için fotoğraftan çift figürü yaptırmak isteyenlere hafta hafta takvim, fotoğraf listesi, sağlam pozlar ve kaide yazısı önerileri.',
+    excerpt:
+      '14 Şubat’a yetişecek bir çift figürü için takvimi sondan başa kurun: hangi hafta ne yapılır, hangi fotoğraflar gerekir, hangi pozlar sağlam durur.',
+    category: 'Hediye',
+    audience: 'Hediye & Koleksiyon',
+    published: '2026-12-24',
+    updated: '2026-12-24',
+    readTime: '4 dk',
+    image: '/blog/sevgililer-gunu-cift-figuru.jpg',
+    imageAlt: 'Atölyede basılıp boyanmış figürler: rafta yan yana duran bir kız ve bir erkek figürü, iki yanında çimenli kaidede oturan figürler',
+    keywords: ['sevgililer günü çift figürü', 'kişiye özel çift figürü', 'fotoğraftan çift figürü', 'sevgililer günü 3D baskı hediye'],
+    intro: [
+      '14 Şubat 2027 pazar gününe denk geliyor. Atölye pazartesiden cumartesiye açık olduğu için elden teslimde son gün 13 Şubat cumartesi. Fotoğraftan hazırlanan bir çift figüründe modelleme, onay, baskı ve boya arka arkaya gelir. Takvimi sondan başa doğru kurmak bu yüzden işinizi kolaylaştırır.',
+      'Bu yazıda hangi hafta ne yapacağınızı, hangi fotoğrafları göndereceğinizi ve hangi pozların küçük ölçekte sağlam durduğunu bulacaksınız. Hizmetin kendisi için [fotoğraftan kişiye özel figür](/kisiye-ozel-figur) sayfasına bakabilirsiniz.',
+    ],
+    sections: [
+      {
+        heading: 'Takvimi 14 Şubat’tan geriye doğru kurun',
+        paragraphs: [
+          'Baskı ve kürleme 6-24 saat sürer. Zamanın çoğunu modelleme, sizin onayınız ve boya alır. Bu adımların süresi işe göre değiştiği için teklifte ayrıca yazıyoruz. Aşağıdaki plan, rahat ilerlemek isteyenler için bir öneri.',
+        ],
+        bullets: [
+          '4-16 Ocak: Fotoğrafları seçin, pozu ve boyu kararlaştırın, teklif isteyin.',
+          '18-30 Ocak: Dijital ön izlemeye bakın, düzeltmelerinizi yazın, modeli onaylayın.',
+          '1-6 Şubat: Baskı, kürleme ve yüzey işlemi.',
+          '8-13 Şubat: Manisa ve İzmir’de elden teslim. Kargoyla gidecekse haftanın ilk günlerini hedefleyin.',
+        ],
+        note: 'Tarihiniz daha yakınsa ilk mesajda yazın. Planı ona göre konuşuruz.',
+      },
+      {
+        heading: 'İki kişi için hangi fotoğraflar gerekir?',
+        paragraphs: [
+          'Çift figüründe her yüz ayrı modellenir. Birlikte çekilmiş tek bir kare pozu iyi anlatır, yüzlerin yandan nasıl göründüğünü anlatmaz. Bu yüzden iki kişinin fotoğraflarını ayrı ayrı toplayın.',
+        ],
+        bullets: [
+          'Her kişi için önden, net ve filtresiz bir yüz fotoğrafı',
+          'Her kişi için en az bir yan görünüş',
+          'Boy farkını gösteren, ayakta çekilmiş ortak bir kare',
+          'Figürde giyilecek kıyafetlerin tam boy fotoğrafı',
+          'Gözlük, sakal ya da takı gibi görünmesini istediğiniz ayrıntıların yakın çekimi',
+        ],
+        note: 'Sürpriz hazırlıyorsanız fotoğrafları paylaşma hakkınız olduğundan emin olun. Gönderdiklerinizi yalnızca sizin figürünüz için kullanıyoruz.',
+      },
+      {
+        heading: 'Küçük ölçekte sağlam duran pozlar',
+        paragraphs: [
+          'Çift figürü bizim ölçülerimizde 5-10 cm bandına girer. Standart reçine ince ayrıntıyı iyi gösterir, darbeye karşı ise hassastır. Kırılma en çok ince ve boşta kalan parçalarda olur. Pozu seçerken iki gövdenin birbirine nerede değdiğine bakın.',
+        ],
+        bullets: [
+          'Yan yana, omuzları ya da kolları değen duruş: iki gövde birbirini destekler.',
+          'Bir banka ya da basamağa oturan çift: taban genişler, figür daha dengeli durur.',
+          'El ele duruş: eller gövdeye yakın tutulursa daha sağlam olur.',
+          'Havada kalan kol, uçuşan atkı, ince çiçek sapı: yapılabilir, ama kalınlaştırmak gerekebilir.',
+        ],
+        note: 'Evcil hayvanınız da sahnede olsun istiyorsanız onun fotoğrafını baştan gönderin.',
+      },
+      {
+        heading: 'Kaideye ne yazılır?',
+        paragraphs: [
+          'Kaide, figürün hikâyesini taşıyan yerdir. İki isim, bir tarih ya da tanıştığınız şehrin adı yeter. Uzun cümleler bu ölçekte okunmaz.',
+          'Mağazadaki [chibi sette](/magaza/chibi-set) her kaidenin önünde bir baş harf plakası var. Aynı fikri iki baş harfle çift figüründe de kullanabilirsiniz.',
+        ],
+      },
+      {
+        heading: 'Boyasız mı, boyalı mı?',
+        paragraphs: [
+          'Standart teslim boyasızdır: parça yıkanır, UV ile kürlenir, destekleri temizlenir. Tek renk bir figür küçük bir heykel gibi durur ve takvimi kısaltır. Astarlı teslim ek ücretlidir, boyalı teslim işe göre ayrıca konuşulur.',
+          'Boyalı işlerin nasıl göründüğüne [mağazadaki figürlerden](/magaza) bakabilirsiniz. Boya istiyorsanız kıyafet ve saç rengi için gün ışığında çekilmiş fotoğraf gönderin. Stil seçimi ve model onayı için [fotoğraftan figür rehberini](/blog/manisa-kisiye-ozel-figur-fotograftan-3d-baski) okuyabilirsiniz.',
+        ],
+      },
+      {
+        heading: 'Fiyatı ne belirler?',
+        paragraphs: [
+          'Figürün boyu, iki yüzün modellenmesi, kaide ve yüzey işlemi fiyatı belirler. Sabit bir liste yok. Fotoğrafları WhatsApp’tan gönderirseniz çalışma saatlerinde yaklaşık 30 dakika içinde tahmini fiyat ve süreyi yazarız. Kesin fiyat, ön izleme onaylandıktan sonra belli olur. Ölçü bantları [3D baskı fiyatları](/3d-baski-fiyatlari) sayfasında.',
+        ],
+      },
+      {
+        heading: 'Teklif isterken ne yazmalı?',
+        paragraphs: [
+          'İlk mesajda birkaç bilgi olursa fiyatı ve süreyi daha çabuk çıkarırız. Aşağıdaki satırları kopyalayıp kendi bilgilerinizle doldurabilirsiniz.',
+        ],
+        bullets: [
+          'Ne: Yan yana duran çift figürü, tek kaide',
+          'Boy: Yaklaşık 8 cm',
+          'Yüzey: Boyasız ya da boyalı',
+          'Kaide yazısı: İki isim ve bir tarih',
+          'Teslim: Hangi gün, elden mi kargoyla mı',
+          'Ek: Kişi başına bir ön, bir yan fotoğraf',
+        ],
+        note: 'Mesajı WhatsApp’tan ya da [teklif formundan](/#order) gönderebilirsiniz. Karar vermediğiniz satırları boş bırakın, birlikte netleştirelim.',
+      },
+      {
+        heading: 'Hediyeyi verdikten sonra',
+        paragraphs: [
+          'Figürü doğrudan güneş alan bir pencere kenarına koymayın. Reçine uzun süre güneşte kalınca sararabilir ve kırılganlaşabilir. Tozunu yumuşak, kuru bir fırçayla alın. Düşerse kırılabileceği için raf kenarından uzak tutun.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Sevgililer Günü için en geç ne zaman sipariş vermeliyim?',
+        answer:
+          'Rahat bir takvim için fotoğrafları ocak ayının ilk yarısında gönderin. Modelleme ve boya süresi işe göre değişir, bu yüzden teslim tarihini teklifte yazıyoruz.',
+      },
+      {
+        question: 'Birlikte çekilmiş tek fotoğrafla çift figürü yapılır mı?',
+        answer:
+          'Başlamak için yeter. Her yüz için önden ve yandan birer fotoğraf eklerseniz benzerlik artar.',
+      },
+      {
+        question: 'Figürü baskıdan önce görebilir miyim?',
+        answer:
+          'Evet. Dijital ön izlemeyi size gönderiyoruz. Yüz, saç, poz ve kaide için onayınızı almadan baskıya geçmiyoruz.',
+      },
+      {
+        question: 'Başka şehre gönderiyor musunuz?',
+        answer:
+          'Evet. Manisa ve İzmir’de elden teslim ediyoruz, Türkiye’nin geri kalanına kargoyla gönderiyoruz. Kırılgan parçaları buna göre paketliyoruz.',
+      },
+    ],
+  },
 ]
+
+// Yeniden eskiye: blog sayfası, site haritası, RSS ve ana sayfa bu sırayı kullanır
+export const blogPosts = [...yazilar].sort((a, b) => b.published.localeCompare(a.published))
 
 export const getBlogPost = (slug) => blogPosts.find((post) => post.slug === slug)
 
@@ -504,7 +641,7 @@ export const blogPostJsonLd = (post) => ({
       mainEntity: post.faqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        acceptedAnswer: { '@type': 'Answer', text: duzMetin(faq.answer) },
       })),
     },
   ],

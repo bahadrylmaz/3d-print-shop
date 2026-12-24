@@ -8,6 +8,7 @@ import { Kapsayici, Izgara } from '../components/temel/Kapsayici'
 import Ikon from '../components/temel/Ikon'
 import UrunGorseli from '../components/temel/UrunGorseli'
 import YaziSatiri from '../components/blog/YaziSatiri'
+import ZenginMetin from '../components/blog/ZenginMetin'
 import { kunye, tarihMetni } from '../components/blog/yaziBilgisi'
 import { blogPostJsonLd, blogPosts, getBlogPost } from '../data/blogPosts'
 import { BLOG_WA_MESAJ, BLOG_YAZI_YOK_SEO } from '../data/blogSeo'
@@ -179,25 +180,33 @@ export default function BlogPost() {
                 )}
 
                 {post.intro.map((paragraf) => (
-                  <p key={paragraf}>{paragraf}</p>
+                  <p key={paragraf}>
+                    <ZenginMetin metin={paragraf} />
+                  </p>
                 ))}
 
                 {post.sections.map((bolum, i) => (
                   <section key={bolum.heading} id={`bolum-${i + 1}`} aria-labelledby={`bolum-${i + 1}-baslik`}>
                     <h2 id={`bolum-${i + 1}-baslik`}>{bolum.heading}</h2>
                     {bolum.paragraphs?.map((paragraf) => (
-                      <p key={paragraf}>{paragraf}</p>
+                      <p key={paragraf}>
+                        <ZenginMetin metin={paragraf} />
+                      </p>
                     ))}
                     {bolum.bullets && (
                       <ul>
                         {bolum.bullets.map((madde) => (
-                          <li key={madde}>{madde}</li>
+                          <li key={madde}>
+                            <ZenginMetin metin={madde} />
+                          </li>
                         ))}
                       </ul>
                     )}
                     {bolum.note && (
                       <aside aria-label="Not" className="mf-yazi-not">
-                        <p>{bolum.note}</p>
+                        <p>
+                          <ZenginMetin metin={bolum.note} />
+                        </p>
                       </aside>
                     )}
                   </section>
@@ -212,7 +221,9 @@ export default function BlogPost() {
                           <h3 className="m-0 font-sans text-[1.0625rem] leading-[1.35] font-[600] tracking-[-0.01em] text-grafit">
                             {sss.question}
                           </h3>
-                          <p className="m-0 mt-2 text-grafit-2">{sss.answer}</p>
+                          <p className="m-0 mt-2 text-grafit-2">
+                            <ZenginMetin metin={sss.answer} />
+                          </p>
                         </div>
                       ))}
                     </div>

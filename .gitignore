@@ -32,3 +32,6 @@ stl_photos/
 
 # Bahadir'in ham fotograf klasoru (islenmis halleri public/ altina gider)
 yeni-fotolar/
+
+# LinkedIn taslaklari (yerelde kalir; scripts/blog-gorsel.mjs)
+sosyal/

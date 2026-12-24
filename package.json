@@ -8,6 +8,7 @@
     "teklif": "node atolye-teklif/server.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "blog:kontrol": "node scripts/blog-kontrol.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
