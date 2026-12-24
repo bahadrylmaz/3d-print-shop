@@ -37,6 +37,9 @@ if (!kapak && !yazi) {
 }
 const [ana, ...kalan] = (yazi?.linkedinBaslik ?? yazi?.title ?? '').split(': ')
 const devam = kalan.join(': ')
+// Kısa başlık büyük yazılır; uzun başlık fotoğrafların üstüne taşmasın diye küçülür
+const uzunluk = ana.length + devam.length
+const punto = uzunluk <= 52 ? 110 : uzunluk <= 72 ? 88 : 74
 
 // [genişlik, sol, üst, dönüş, katman]; sıra: orta, sol, sağ
 const YER = kapak
@@ -61,7 +64,7 @@ body{position:relative;font-family:"Schibsted Grotesk",sans-serif;color:#0D1226;
 .marka{position:absolute;left:72px;top:68px;display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700;letter-spacing:-.03em}
 .marka img{width:66px;height:66px;border-radius:20px}
 .adres{position:absolute;right:72px;top:84px;font-size:28px;font-weight:600;color:#414A63}
-h1{position:absolute;left:72px;right:72px;top:196px;font-size:78px;line-height:1.02;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+h1{position:absolute;left:72px;right:72px;top:196px;font-size:${punto}px;line-height:1.02;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
 h1 em{display:block;margin-top:10px;font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.025em;line-height:1.08}
 </style><body>${
   kapak
