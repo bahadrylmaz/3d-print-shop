@@ -10,6 +10,7 @@ import { WA_GENEL_MESAJ, waBaglanti } from '../../data/iletisim'
 // lg (1024 px) altında ≡ düğmesi tam ekran menü açar: Esc kapatır, odak panelde döner, sayfa kaydırması kilitlenir.
 // Kullanım: <Navbar /> (props yok). Genelde doğrudan değil SayfaIskeleti içinden gelir.
 const BAGLANTILAR = [
+  { etiket: 'Kişiye özel figür', to: '/kisiye-ozel-figur' },
   { etiket: 'Mağaza', to: '/magaza' },
   { etiket: 'İşler', href: '/#services' },
   { etiket: 'Süreç', href: '/#process' },
