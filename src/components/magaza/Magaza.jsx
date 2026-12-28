@@ -8,12 +8,13 @@ import Ikon from '../temel/Ikon'
 import SayfaBasligi from '../yerlesim/SayfaBasligi'
 import UrunKarti from './UrunKarti'
 import KategoriSekmeleri from './KategoriSekmeleri'
+import OzelFigurKutusu from './OzelFigurKutusu'
 import { products, filters } from '../../data/products'
 import { magazaJsonLd, MAGAZA_JSONLD_ID } from '../../data/sayfaSeo'
 import { INSTAGRAM_KULLANICI, INSTAGRAM_URL, WA_GENEL_MESAJ, waBaglanti } from '../../data/iletisim'
 import useJsonLd from '../../hooks/useJsonLd'
 
-// Mağaza listesi (/magaza): gök bandında ortalanmış başlık → hap filtreler + sayaç → ürün ızgarası (mobil 2, md 3, xl 4 sütun) → özel baskı paneli.
+// Mağaza listesi (/magaza): gök bandında ortalanmış başlık → özel figür kutusu → hap filtreler + sayaç → ürün ızgarası (mobil 2, md 3, xl 4 sütun) → özel baskı paneli.
 // Filtre adreste: /magaza?kategori=super-kahraman (paylaşılabilir; kanonik adres yine /magaza). Bilinmeyen değer "Tümü" sayılır.
 // Filtre değişince ızgara 160 ms çapraz geçiş (hareket azaltmada anında).
 const sayKategori = (id) => (id === 'all' ? products.length : products.filter((p) => p.category === id).length)
@@ -60,6 +61,7 @@ export default function Magaza() {
         </SayfaBasligi>
 
         <Kapsayici className="pb-(--mf-bolum)">
+          <OzelFigurKutusu className="mb-6 md:mb-8" />
           {products.length > 0 && (
             <KategoriSekmeleri
               etiket="Kategoriye göre süz"

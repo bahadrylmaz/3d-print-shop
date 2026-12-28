@@ -13,9 +13,10 @@ import { Buton, MetinBaglanti } from '../components/temel/Buton'
 import Ikon from '../components/temel/Ikon'
 import UrunGalerisi from '../components/magaza/UrunGalerisi'
 import UrunKarti from '../components/magaza/UrunKarti'
+import OzelFigurKutusu from '../components/magaza/OzelFigurKutusu'
 
 // Ürün detayı (/magaza/:slug).
-// 1280: kırıntı → galeri (7 kol) | beyaz bilgi kartı: ad, açıklama, sipariş, Ayrıntılar (5 kol, yapışkan) → Nasıl basılır paneli → Benzer parçalar.
+// 1280: kırıntı → galeri (7 kol) | beyaz bilgi kartı: ad, açıklama, sipariş, özel figür kutusu, Ayrıntılar (5 kol, yapışkan) → Nasıl basılır paneli → Benzer parçalar.
 // 375: tek sütun; altta yüzen sipariş çubuğu, genel WhatsApp düğmesi yalnız mobilde gizli.
 // Sipariş akışı bugünkü gibi: "WhatsApp'tan sipariş verin" -> waOrder(ürün adı) (wa.me, METIN §4.2 mesajı);
 // "Farklı ölçüde isteyin" -> ana sayfadaki teklif formu (/#order).
@@ -122,6 +123,7 @@ export default function ProductDetail() {
                 Sipariş WhatsApp&apos;tan alınır. Ölçü, renk, fiyat ve teslim tarihini orada netleştirip baskıya öyle
                 geçeriz. Aynı parçayı farklı ölçüde de basabiliriz.
               </p>
+              <OzelFigurKutusu className="mt-7" />
 
               <section aria-labelledby="ayrintilar-baslik" className="mt-9">
                 <h2 id="ayrintilar-baslik" className="m-0 mb-3 text-h3 font-[700]">
