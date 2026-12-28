@@ -19,7 +19,7 @@ const yazilar = [
     category: 'Manisa 3D Baskı',
     audience: 'Bireysel & Kurumsal',
     published: '2026-08-12',
-    updated: '2026-08-12',
+    updated: '2026-12-28',
     readTime: '7 dk',
     image: '/blog/manisa-3d-baski-rehberi.webp',
     imageAlt:
@@ -27,7 +27,7 @@ const yazilar = [
     keywords: ['Manisa 3D baskı', 'Manisa reçine baskı', '3D baskı hizmeti', 'SLA baskı Manisa'],
     intro: [
       '“Manisa’da 3D baskı nerede yaptırılır?” diye arayan iki kişinin ihtiyacı aynı olmayabilir. Biri fotoğraftan kişiye özel bir figür isterken diğeri küçük bir elektronik kutunun ölçü kontrolünü yapmak, bir mimarlık öğrencisi ise cephe detaylarını yetiştirmek isteyebilir. Bu nedenle iyi bir teklif yalnızca parçanın boyuna değil; kullanım amacına, detay seviyesine ve seçilen malzemeye dayanır.',
-      'MicronForge yalnızca SLA fotopolimer reçine baskıya odaklanır. Bu teknoloji, küçük yüzey detaylarının ve temiz geometrilerin önemli olduğu figür, minyatür, maket parçası ve hassas sunum prototiplerinde güçlüdür. Her kullanım için tek çözüm değildir; seçim yaparken parçanın gerçek beklentisini konuşmak gerekir.',
+      'MicronForge ağırlıkla SLA fotopolimer reçine baskı yapar; renkli ve boyasız işler için [FDM baskı](/fdm-baski) da var. Reçine, küçük yüzey detaylarının ve temiz geometrilerin önemli olduğu figür, minyatür, maket parçası ve hassas sunum prototiplerinde güçlüdür. Her kullanım için tek çözüm değildir; seçim yaparken parçanın gerçek beklentisini konuşmak gerekir.',
     ],
     sections: [
       {
@@ -398,14 +398,14 @@ const yazilar = [
     category: 'Teknik Rehber',
     audience: 'Karar Aşaması',
     published: '2026-08-12',
-    updated: '2026-08-12',
+    updated: '2026-12-28',
     readTime: '7 dk',
     image: '/blog/sla-fdm-karsilastirma.webp',
     imageAlt: 'Aynı şövalye miğferinin pürüzsüz SLA reçine ve katmanlı FDM baskı karşılaştırması',
     keywords: ['SLA mı FDM mi', 'reçine baskı farkı', 'figür için 3D baskı', 'prototip baskı seçimi'],
     intro: [
       '3D baskı teklifi isteyenlerin sık sorduğu “SLA mı FDM mi daha iyi?” sorusu, kullanım amacı bilinmeden cevaplanamaz. SLA fotopolimer reçine baskı ince yüzey ve küçük detayda öne çıkarken FDM termoplastik filamentle daha büyük, basit ve bazı işlevsel parçaları ekonomik üretebilir. Aynı parçanın iki teknolojiyle görüntüsü, dayanımı ve maliyeti farklı olur.',
-      'MicronForge SLA reçine baskıya odaklanır; bu nedenle aşağıdaki karşılaştırma her işi reçineye yönlendirmek için değil, reçinenin gerçekten değer kattığı işleri ayırmak için hazırlanmıştır.',
+      'MicronForge ağırlıkla SLA reçine baskı yapar; aşağıdaki karşılaştırma her işi reçineye yönlendirmek için değil, reçinenin gerçekten değer kattığı işleri ayırmak için hazırlanmıştır.',
     ],
     sections: [
       {
@@ -442,7 +442,7 @@ const yazilar = [
         paragraphs: [
           'Karar verirken ilk soru “hangi yazıcı?” değil, “bu parçada neyi doğrulamak istiyorum?” olmalıdır. Görünüş, küçük detay ve temiz yüzey öncelikliyse SLA; büyük hacim, basit form veya belirli termoplastik ihtiyacı öndeyse FDM daha mantıklı olabilir.',
         ],
-        note: 'MicronForge yalnızca SLA fotopolimer reçine üretim yapar. FDM’nin daha doğru olduğu projeyi reçineye zorlamak yerine kullanım amacını baştan ayırmak daha sağlıklıdır.',
+        note: 'MicronForge iki yöntemle de basıyor: ince detay isteyen işler reçineyle, renkli ve boyasız işler [FDM baskıyla](/fdm-baski). Hangisinin uygun olduğunu parçanın kullanım amacı belirler.',
       },
     ],
     faqs: [

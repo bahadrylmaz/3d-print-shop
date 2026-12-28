@@ -2,8 +2,9 @@ import Bolum from '../temel/Bolum'
 import { Buton, MetinBaglanti } from '../temel/Buton'
 import UrunGorseli from '../temel/UrunGorseli'
 
-// Ana sayfa 3. bölüm "Atölyede basılanlar": dört iş türü, bento düzeninde dört kart.
-// 1280: üst sıra fotoğraflı geniş kart (7 kol) + vurgu zeminli kart (5 kol); alt sıra 5 + 7 kol. 375: alt alta.
+// Ana sayfa 3. bölüm "Atölyede basılanlar": beş iş türü, bento düzeninde beş kart.
+// 1280: üst sıra fotoğraflı geniş kart (7 kol) + vurgu zeminli kart (5 kol); orta sıra 5 + 7 kol; altta tam genişlikte FDM
+// kartı (yatay: fotoğraf solda, metin sağda). 375: alt alta.
 // Çapalar: #ozel-uretim (bölüm), #services (eski bağlantılar), her kartın kendi id'si (eski footer bağlantıları).
 // sayfa: kartın altındaki bağlantı (hizmet sayfaları src/data/hizmetler.js; koleksiyon için mağaza).
 const ISLER = [
@@ -49,6 +50,18 @@ const ISLER = [
     yer: 'md:col-span-7',
     zemin: 'bg-tas',
   },
+  {
+    id: 'fdm',
+    baslik: 'Boyasız, renkli FDM baskı',
+    metin:
+      'Rengi boyadan değil, filamentin kendisinden gelen parçalar. Anahtarlık, küçük hediye ve çok adetli işler için uygundur. Fotoğraftaki Noel Baba dört renk filamentle basıldı, üstünde boya yok.',
+    alt: 'Filamentin kendi rengi · Çok adetli iş',
+    sayfa: { to: '/fdm-baski', etiket: 'FDM baskıya bakın' },
+    foto: { src: '/blog/fdm-noel-baba-anahtarlik-genis.jpg', alt: 'Elde tutulan, dört renk filamentle basılmış Noel Baba anahtarlık' },
+    yatay: true,
+    yer: '',
+    zemin: 'bg-kirec shadow-kart',
+  },
 ]
 
 export default function OzelUretim() {
@@ -59,7 +72,7 @@ export default function OzelUretim() {
           Atölyede <em className="mf-italik">basılanlar</em>
         </h2>
         <p className="m-0 mx-auto mt-5 max-w-[44ch] text-grafit-2">
-          Dört tür iş yapıyoruz. Hepsi aynı baskı ve kontrol sürecinden geçer.
+          Beş tür iş yapıyoruz. Her parçayı paketlemeden önce tek tek kontrol ediyoruz.
         </p>
       </div>
 
@@ -67,15 +80,15 @@ export default function OzelUretim() {
         <article
           key={is.id}
           id={is.id}
-          className={`col-span-full flex flex-col overflow-hidden rounded-panel ${is.zemin} ${is.yer}`}
+          className={`col-span-full flex flex-col overflow-hidden rounded-panel ${is.yatay ? 'md:flex-row' : ''} ${is.zemin} ${is.yer}`}
         >
           {is.foto && (
-            <div className="p-2 pb-0">
+            <div className={`p-2 pb-0 ${is.yatay ? 'md:w-5/12 md:flex-none md:pr-0 md:pb-2' : ''}`}>
               <UrunGorseli
                 src={is.foto.src}
                 alt={is.foto.alt}
                 oran="yatay"
-                oranMd="genis"
+                oranMd={is.yatay ? 'yatay' : 'genis'}
                 kose="yok"
                 sizes="(min-width: 768px) 56vw, 100vw"
                 className="rounded-[calc(var(--mf-r-panel)-0.5rem)]"

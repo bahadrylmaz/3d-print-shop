@@ -1,9 +1,10 @@
-// Hizmet sayfaları (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /eklemeli-imalat, /3d-baski-fiyatlari).
+// Hizmet sayfaları (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /fdm-baski, /eklemeli-imalat, /3d-baski-fiyatlari).
 // Amaç: "3d baskı manisa", "mimari maket baskı", "fotoğraftan figür" gibi aramalarda ana sayfanın tek başına
 // karşılayamadığı sorgulara kendi sayfasını vermek. Metinler docs/tasarim/METIN.md'deki doğrulanmış bilgilerden
 // (ölçüler, süreler, reçineler, politikalar) yazıldı; yeni sayı ya da söz eklerken önce oraya bakın.
 // Sayfa: src/pages/HizmetSayfasi.jsx. Ön-render, site haritası: scripts/prerender.mjs. Vercel yönlendirmesi: vercel.json.
-// FDM ve kurumsal promosyon sayfaları makineler gelince eklenecek (aynı yapıda yeni kayıt yeter).
+// image yatay kapak ve paylaşım görselidir; dikeyGorsel verilirse sayfada kapak yerine o, başlığın sağında durur.
+// Kurumsal promosyon sayfası ileride eklenecek (aynı yapıda yeni kayıt yeter).
 import { SITE_URL } from './blogPosts'
 
 export const HIZMET_JSONLD_ID = 'hizmet-jsonld'
@@ -237,6 +238,89 @@ export const hizmetler = [
     rehber: 'manisa-osb-hassas-prototip-3d-baski',
   },
   {
+    // Bilgiler atölyedeki gerçek baskıdan (4 renk filament, boyasız, tabla 33 sa 56 dk). Yazıcı adı, en büyük ölçü, katman
+    // ve malzeme adı henüz doğrulanmadı: öğrenmeden eklemeyin.
+    slug: 'fdm-baski',
+    kisaAd: 'FDM baskı',
+    hizmetTuru: 'FDM (filament) 3D baskı',
+    kunye: 'FDM filament 3D baskı',
+    seoTitle: 'FDM 3D Baskı Manisa: Boyasız, Renkli Parça | MicronForge',
+    description:
+      'Manisa’da FDM 3D baskı: rengi filamentten gelen boyasız anahtarlık, hediye ve çok adetli parça. STL, OBJ ya da 3MF gönderin, fiyatı yazalım.',
+    baslik: 'FDM baskı,',
+    vurgu: 'boyasız ve renkli',
+    giris:
+      'Rengi boyadan değil, filamentin kendisinden gelen parçalar basıyoruz. Anahtarlık, küçük hediye ve çok adetli işler için uygundur.',
+    image: '/blog/fdm-noel-baba-anahtarlik-genis.jpg',
+    imageBoyut: [1200, 800],
+    dikeyGorsel: '/blog/fdm-noel-baba-anahtarlik.webp',
+    imageAlt: 'Elde tutulan, dört renk filamentle basılmış Noel Baba anahtarlık',
+    imageNot: 'Atölyeden: dört renk filamentle basılmış Noel Baba anahtarlık',
+    bilgiler: [
+      { etiket: 'Yöntem', deger: 'Filament eriterek baskı (FDM)' },
+      { etiket: 'Renk', deger: 'Filamentin kendi rengi, boya yok' },
+      { etiket: 'Örnek iş', deger: 'Dört renkli anahtarlık' },
+      { etiket: 'Dosya', deger: 'STL, OBJ, 3MF' },
+      { etiket: 'Teslim', deger: 'Manisa ve İzmir’de elden, Türkiye’ye kargo' },
+    ],
+    bolumler: [
+      {
+        baslik: 'Renk boyadan değil, filamentten',
+        paragraflar: [
+          'FDM yazıcı, filament denen plastik teli eritip katman katman serer. Parça hangi renk filamentle basılırsa o renk çıkar. Çok renkli işlerde yazıcı baskı sırasında filament değiştirir.',
+          'Fotoğraftaki Noel Baba anahtarlıkta kırmızı, beyaz, sarı ve siyah olmak üzere dört renk filament var. Üstünde boya yok; ortadan kesseniz içi de renkli.',
+        ],
+      },
+      {
+        baslik: 'Hangi işler için uygun',
+        maddeler: [
+          'Anahtarlık ve küçük hediye.',
+          'Aynı parçadan çok adet: parçaları tablaya dizip birlikte basıyoruz.',
+          'Boyasız ama renkli teslim edilecek iş.',
+          'Büyük ve basit formlu parça.',
+        ],
+      },
+      {
+        baslik: 'Hangi işi reçineyle basıyoruz',
+        paragraflar: [
+          'Küçük yüz, ince doku ve pürüzsüz yüzey isteyen işte reçine daha temiz sonuç verir. FDM baskıda yakından bakınca katman izleri görülebilir.',
+          'Fotoğraftan kişiye özel figürü ve mimari maket parçalarını bu yüzden reçineyle basıyoruz. Hangisinin uygun olduğundan emin değilseniz parçanızı gönderin, biz söyleyelim.',
+        ],
+      },
+      {
+        baslik: 'Baskı ne kadar sürer',
+        paragraflar: [
+          'Renk değiştirmek baskıyı uzatır. Bir tabla dolusu Noel Baba anahtarlık 33 saat 56 dakika sürdü.',
+          'Sizin işinizin süresi parçanın boyuna, renk sayısına ve adede bağlı. Teslim gününü teklifte yazıyoruz.',
+        ],
+      },
+    ],
+    sorular: [
+      {
+        soru: 'FDM baskı ile reçine baskının farkı ne?',
+        cevap:
+          'FDM plastik filamenti eritip serer, reçine baskı sıvı reçineyi ışıkla sertleştirir. Renkli, boyasız ve çok adetli işte FDM; küçük yüz ve ince detay isteyen işte reçine daha uygundur.',
+      },
+      {
+        soru: 'Parçayı boyuyor musunuz?',
+        cevap: 'FDM işlerinde renk filamentin kendisinden gelir, parça boyanmadan teslim edilir.',
+      },
+      {
+        soru: 'Kendi modelimi bastırabilir miyim?',
+        cevap:
+          'Evet. STL, OBJ ya da 3MF dosyanızı gönderin. Dosyanız yoksa fotoğraf ya da çizim de olur; modeli biz hazırlar, baskıdan önce onayınıza sunarız.',
+      },
+      {
+        soru: 'Fiyatı nasıl öğrenirim?',
+        cevap:
+          'WhatsApp’tan dosyayı ya da fotoğrafı gönderin; kaç adet ve hangi renkleri istediğinizi yazın. Çalışma saatlerinde yaklaşık 30 dakika içinde tahmini fiyat ve süreyi yazarız.',
+      },
+    ],
+    waMesaj: 'Merhaba, FDM (renkli filament) baskı yaptırmak istiyorum. Adet ve renkler:',
+    cagri: 'Dosyanızı ya da fotoğrafını gönderin, adedi ve renkleri yazın. Tahmini fiyatı ve süreyi söyleyelim.',
+    rehber: 'sla-recineli-baski-mi-fdm-mi',
+  },
+  {
     slug: 'eklemeli-imalat',
     kisaAd: 'Eklemeli imalat',
     hizmetTuru: 'Eklemeli imalat (SLA reçine 3D baskı)',
@@ -267,7 +351,7 @@ export const hizmetler = [
       {
         baslik: 'Hangi yöntemi kullanıyoruz',
         paragraflar: [
-          'ISO/ASTM 52900 standardı eklemeli imalatı yedi yöntem ailesine ayırır. Biz reçine banyosunda fotopolimerizasyon kullanıyoruz: sıvı reçine 405 nm UV ışıkla katman katman sertleşir.',
+          'ISO/ASTM 52900 standardı eklemeli imalatı yedi yöntem ailesine ayırır. Biz ağırlıkla reçine banyosunda fotopolimerizasyon kullanıyoruz: sıvı reçine 405 nm UV ışıkla katman katman sertleşir. Renkli ve boyasız işlerde malzeme ekstrüzyonu, yani FDM de kullanıyoruz.',
           'Saturn 4 Ultra 16K MSLA yazıcıda 25 mikron katmanla basıyoruz; Tough reçinede katman 50 mikron. Her parça IPA ile yıkanır, UV ile kürlenir, destekleri elde temizlenir.',
         ],
       },
@@ -313,7 +397,7 @@ export const hizmetler = [
       {
         soru: 'Hangi yöntemle basıyorsunuz?',
         cevap:
-          'Şu an yalnız reçine yöntemiyle (SLA/MSLA) basıyoruz. Parçanız için reçinenin uygun olup olmadığını dosyanıza bakıp söyleriz.',
+          'Reçine (SLA/MSLA) ve filament (FDM) yöntemiyle basıyoruz. Parçanız için hangisinin uygun olduğunu dosyanıza bakıp söyleriz.',
       },
       {
         soru: 'Hangi dosya türlerini kabul ediyorsunuz?',

@@ -14,9 +14,10 @@ import useJsonLd from '../hooks/useJsonLd'
 import usePageSeo from '../hooks/usePageSeo'
 import NotFound from './NotFound'
 
-// Hizmet sayfası (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /eklemeli-imalat, /3d-baski-fiyatlari). Veri: src/data/hizmetler.js.
-// Görünüm blog yazısının aynısı (BlogPost.jsx): kısa gök bandı, kalın başlık, giriş, 16:9 kapak; altında solda yapışkan
-// "Kısaca" kartı (lg 3 kol), sağda 62ch okuma sütunu, SSS kartları, teklif paneli, sonda diğer işler. Yeni sınıf yok.
+// Hizmet sayfası (/kisiye-ozel-figur, /mimari-maket, /sanayi-prototipi, /fdm-baski, /eklemeli-imalat, /3d-baski-fiyatlari). Veri: src/data/hizmetler.js.
+// Görünüm blog yazısının aynısı (BlogPost.jsx): kısa gök bandı, kalın başlık, giriş, 16:9 kapak (dikeyGorsel varsa
+// kapak yerine başlığın sağında 4:5 fotoğraf); altında solda yapışkan "Kısaca" kartı (lg 3 kol), sağda 62ch okuma sütunu,
+// SSS kartları, teklif paneli, sonda diğer işler. Yeni sınıf yok.
 // App.jsx'te "/:hizmetSlug" yolu buraya gelir; listede olmayan tek parçalı adres 404 görünümünü alır.
 export default function HizmetSayfasi() {
   const { hizmetSlug } = useParams()
@@ -50,6 +51,7 @@ function HizmetIcerik({ hizmet }) {
   const digerleri = useMemo(() => hizmetler.filter((h) => h.slug !== hizmet.slug), [hizmet])
   const rehber = getBlogPost(hizmet.rehber)
   const wa = waBaglanti(hizmet.waMesaj)
+  const dikey = hizmet.dikeyGorsel
 
   usePageSeo({
     title: hizmet.seoTitle,
@@ -65,7 +67,8 @@ function HizmetIcerik({ hizmet }) {
         {/* Baş: geri bağlantı, künye, başlık, giriş, eylemler, kapak. Gök bandı yüzen menünün arkasında kalır. */}
         <div className="mf-gok-kisa h-72" aria-hidden="true" />
         <Kapsayici as="header" className="-mt-72 pt-[5.5rem]">
-          <Izgara className="gap-y-0">
+          {/* Dikey görselde son satır 1fr: fotoğrafın fazla boyu başlık satırlarının arasını açmasın */}
+          <Izgara className={`gap-y-0 ${dikey ? 'md:grid-rows-[repeat(5,auto)_1fr]' : ''}`}>
             <nav aria-label="Sayfa yolu" className="col-span-full">
               <Link
                 to="/"
@@ -76,20 +79,24 @@ function HizmetIcerik({ hizmet }) {
               </Link>
             </nav>
 
-            <p className="col-span-full m-0 mt-4 flex flex-wrap gap-x-6 gap-y-1 text-small text-grafit-2 md:mt-8">
-              <span>{hizmet.hizmetTuru ? 'SLA reçine 3D baskı' : 'Fiyat rehberi'}</span>
+            <p
+              className={`col-span-full m-0 mt-4 flex flex-wrap gap-x-6 gap-y-1 text-small text-grafit-2 md:mt-8 ${dikey ? 'md:col-span-7' : ''}`}
+            >
+              <span>{hizmet.kunye ?? (hizmet.hizmetTuru ? 'SLA reçine 3D baskı' : 'Fiyat rehberi')}</span>
               <span>Manisa ve İzmir’de elden teslim, Türkiye’ye kargo</span>
             </p>
             <h1
               id="hizmet-baslik"
-              className="col-span-full m-0 mt-4 max-w-[22ch] text-h1 font-[700] md:col-span-10 lg:col-span-9"
+              className={`col-span-full m-0 mt-4 max-w-[22ch] text-h1 font-[700] ${dikey ? 'md:col-span-7' : 'md:col-span-10 lg:col-span-9'}`}
             >
               {hizmet.baslik} <em className="mf-italik">{hizmet.vurgu}</em>
             </h1>
-            <p className="col-span-full m-0 mt-6 max-w-[48ch] text-lead text-grafit-2 md:col-span-8 lg:col-span-6">
+            <p
+              className={`col-span-full m-0 mt-6 max-w-[48ch] text-lead text-grafit-2 ${dikey ? 'md:col-span-7' : 'md:col-span-8 lg:col-span-6'}`}
+            >
               {hizmet.giris}
             </p>
-            <div className="col-span-full mt-8 flex flex-wrap gap-3">
+            <div className={`col-span-full mt-8 flex flex-wrap gap-3 ${dikey ? 'md:col-span-7' : ''}`}>
               <Buton href={wa}>
                 <Ikon ad="whatsapp" />
                 WhatsApp’tan yazın
@@ -99,7 +106,21 @@ function HizmetIcerik({ hizmet }) {
               </Buton>
             </div>
 
-            {hizmet.image && (
+            {dikey && (
+              <figure className="col-span-full m-0 mt-10 max-w-[26rem] md:col-span-5 md:col-start-8 md:row-start-2 md:row-end-7 md:mt-8 md:w-full md:justify-self-end">
+                <UrunGorseli
+                  src={dikey}
+                  alt={hizmet.imageAlt}
+                  oran="dikey"
+                  kose="panel"
+                  oncelikli
+                  sizes="(min-width: 768px) 26rem, 100vw"
+                  className="shadow-kart"
+                />
+                {hizmet.imageNot && <figcaption className="mt-3 text-small text-sis">{hizmet.imageNot}</figcaption>}
+              </figure>
+            )}
+            {hizmet.image && !dikey && (
               <div className="col-span-full mt-10 md:col-span-10 md:col-start-2 md:mt-14">
                 <UrunGorseli
                   src={hizmet.image}
@@ -220,9 +241,12 @@ function HizmetIcerik({ hizmet }) {
           </h2>
           <MetinBaglanti to="/magaza">Mağazaya bakın</MetinBaglanti>
         </div>
-        <div className="col-span-full grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
-          {digerleri.map((h) => (
-            <HizmetKarti key={h.slug} hizmet={h} />
+        {/* Beş kart: lg'de 3 + 2, md'de 2 + 2 + 1 (sonuncu tam genişlik) */}
+        <div className="col-span-full grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
+          {digerleri.map((h, i) => (
+            <div key={h.slug} className={`last:md:max-lg:col-span-2 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+              <HizmetKarti hizmet={h} />
+            </div>
           ))}
         </div>
       </Bolum>
