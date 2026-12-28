@@ -1,19 +1,25 @@
 // Dönüşüm ölçümü: WhatsApp, telefon ve Instagram bağlantılarına tıklanınca GTM veri katmanına (dataLayer) özel olay yazar.
 // Olaylar: whatsapp_tiklama, telefon_tiklama, instagram_tiklama. Parametreler:
 //   tiklama_konumu  bağlantının bulunduğu bölüm (hero, order, faq, instagram, teklif_formu, menu, footer, sabit_dugme…);
-//                   kimlikli bölümü olmayan yerde sayfa türü (urun_sayfasi, magaza, blog, ana_sayfa)
+//                   kimlikli bölümü olmayan yerde sayfa türü (urun_sayfasi, magaza, blog, hizmet_sayfasi, ana_sayfa)
 //   sayfa_yolu      tıklamanın olduğu sayfa (ör. /magaza/venom)
-// Bu olaylar GA4'e kendiliğinden gitmez: GTM'de "Özel etkinlik" tetikleyicisi ve bir GA4 etkinlik etiketi gerekir.
-// Ayrıca GA4'ün gelişmiş ölçümü wa.me bağlantılarını zaten `click` (link_domain: wa.me) olarak kaydeder; ikisinden
-// yalnız birini "önemli etkinlik" yapın, yoksa aynı tıklama iki kez sayılır.
+// GA4'e GTM taşır: "Özel etkinlik - tıklama olayları" tetikleyicisi + "GA4 - WhatsApp, telefon, Instagram tıklaması" etiketi.
+// Olay adı değişirse ikisi de güncellenmeli; tiklama_konumu GA4'te "Tıklama konumu" özel boyutudur, sayfa_yolu GA4'e gitmez.
+// Ayrıca GA4'ün gelişmiş ölçümü wa.me bağlantılarını zaten `click` (link_domain: wa.me) olarak kaydeder; önemli
+// etkinlik yalnız whatsapp_tiklama'dır. `click`i de işaretlemeyin, yoksa aynı tıklama iki kez sayılır.
 const OLAYLAR = [
   [/^https:\/\/wa\.me\//, 'whatsapp_tiklama'],
   [/^tel:/, 'telefon_tiklama'],
   [/^https:\/\/(www\.)?instagram\.com\//, 'instagram_tiklama'],
 ]
 
-const sayfaTuru = (yol) =>
-  yol.startsWith('/magaza/') ? 'urun_sayfasi' : yol.startsWith('/magaza') ? 'magaza' : yol.startsWith('/blog') ? 'blog' : 'ana_sayfa'
+const sayfaTuru = (yol) => {
+  if (yol === '/') return 'ana_sayfa'
+  if (yol.startsWith('/magaza/')) return 'urun_sayfasi'
+  if (yol.startsWith('/magaza')) return 'magaza'
+  if (yol.startsWith('/blog')) return 'blog'
+  return 'hizmet_sayfasi' // /kisiye-ozel-figur, /3d-baski-fiyatlari…; hangisi olduğu GA4'te sayfa yolundan görülür
+}
 
 // Bağlantının konumu: önce data-olcum-konum, sonra en yakın kimlikli bölüm, sonra yerleşim öğesi
 function konum(a) {

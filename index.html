@@ -8,12 +8,14 @@
          Veri katmanı hemen kurulur; gtm.js (~180 KB) ise sayfa yüklendikten sonra, tarayıcı boşalınca eklenir.
          Açılışta yazı tipleri ve sayfa koduyla bant genişliği için yarışıp mobilde LCP'yi geciktiriyordu.
          Bu arada veri katmanına yazılan olaylar (ör. whatsapp_tiklama) kuyrukta bekler, GTM gelince işlenir.
-         Bedeli: sayfa yüklenmeden ayrılan ziyaretçi GA4'te sayılmaz. -->
+         Bedeli: sayfa yüklenmeden ayrılan ziyaretçi GA4'te sayılmaz.
+         Yalnız canlı sitede yüklenir: yerel denemeler ve Vercel önizlemeleri GA4'e ziyaretçi olarak yazılmasın. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       (function () {
+        if (!/^(www\.)?micronforge\.shop$/.test(location.hostname)) return;
         var yukle = function () {
           var s = document.createElement('script');
           s.async = true;
